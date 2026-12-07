@@ -1,0 +1,120 @@
+{
+ "frozen": false,
+ "threads": 4,
+ "mask_cpus": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "runs_n": 5,
+ "F1_B_gflops": 538.1681663650342,
+ "process_values": [
+  480.54730458338065,
+  538.1681663650342,
+  482.6254260099895,
+  553.4344082777939,
+  557.5115759658045
+ ],
+ "cv_pct": 6.506717449324361,
+ "V9_F1_pass": false,
+ "numpy": "2.5.4",
+ "V12_openblas_named": true,
+ "V11_pass": true,
+ "all_returncode_0": true,
+ "steal_pct_of_cpu_time": 0.688248789191945,
+ "show_config": "{\n  \"Compilers\": {\n    \"c\": {\n      \"name\": \"gcc\",\n      \"linker\": \"ld.bfd\",\n      \"version\": \"14.2.1\",\n      \"commands\": \"cc\"\n    },\n    \"cython\": {\n      \"name\": \"cython\",\n      \"linker\": \"cython\",\n      \"version\": \"3.3.0\",\n      \"commands\": \"cython\"\n    },\n    \"c++\": {\n      \"name\": \"gcc\",\n      \"linker\": \"ld.bfd\",\n      \"version\": \"14.2.1\",\n      \"commands\": \"c++\"\n    }\n  },\n  \"Machine Information\": {\n    \"host\": {\n      \"cpu\": \"x86_64\",\n      \"family\": \"x86_64\",\n      \"endian\": \"little\",\n      \"system\": \"linux\"\n    },\n    \"build\": {\n      \"cpu\": \"x86_64\",\n      \"family\": \"x86_64\",\n      \"endian\": \"little\",\n      \"system\": \"linux\"\n    }\n  },\n  \"Build Dependencies\": {\n    \"blas\": {\n      \"name\": \"scipy-openblas\",\n      \"found\": true,\n      \"version\": \"0.3.34.106.0\",\n      \"detection method\": \"pkgconfig\",\n      \"include directory\": \"/opt/_internal/cpython-3.13.14/lib/python3.13/site-packages/scipy_openblas64/include\",\n      \"lib directory\": \"/opt/_internal/cpython-3.13.14/lib/python3.13/site-packages/scipy_openblas64/lib\",\n      \"openblas configuration\": \"OpenBLAS 0.3.34.106.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64\",\n      \"pc file directory\": \"/project/.openblas\"\n    },\n    \"lapack\": {\n      \"name\": \"scipy-openblas\",\n      \"found\": true,\n      \"version\": \"0.3.34.106.0\",\n      \"detection method\": \"pkgconfig\",\n      \"include directory\": \"/opt/_internal/cpython-3.13.14/lib/python3.13/site-packages/scipy_openblas64/include\",\n      \"lib directory\": \"/opt/_internal/cpython-3.13.14/lib/python3.13/site-packages/scipy_openblas64/lib\",\n      \"openblas configuration\": \"OpenBLAS 0.3.34.106.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64\",\n      \"pc file directory\": \"/project/.openblas\"\n    }\n  },\n  \"Python Information\": {\n    \"path\": \"/tmp/build-env-au6kdu2e/bin/python\",\n    \"version\": \"3.13\"\n  },\n  \"SIMD Extensions\": {\n    \"baseline\": [\n      \"X86_V2\"\n    ],\n    \"found\": [\n      \"X86_V3\",\n      \"X86_V4\",\n      \"AVX512_ICL\",\n      \"AVX512_SPR\"\n    ]\n  }\n}\n",
+ "runs": [
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 480.54730458338065,
+   "gflops_all": [
+    503.5019625754019,
+    495.6896419663479,
+    480.54730458338065,
+    388.5415484714191,
+    411.30843044725395
+   ],
+   "min_time_s": 0.2729660729999992,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 538.1681663650342,
+   "gflops_all": [
+    486.1991527363379,
+    492.50303184975195,
+    568.9438738804155,
+    547.432039331786,
+    538.1681663650342
+   ],
+   "min_time_s": 0.24156856199999766,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 482.6254260099895,
+   "gflops_all": [
+    533.1050516676856,
+    482.6254260099895,
+    480.18110579172077,
+    435.22243434199095,
+    537.5547698598313
+   ],
+   "min_time_s": 0.2556743260000047,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 553.4344082777939,
+   "gflops_all": [
+    522.0997157877773,
+    566.41712776673,
+    553.4344082777939,
+    569.8909076530513,
+    540.4455561307502
+   ],
+   "min_time_s": 0.24116712800000073,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 557.5115759658045,
+   "gflops_all": [
+    557.5115759658045,
+    583.6932921850218,
+    573.5928314439731,
+    507.0983572754968,
+    472.7596019551151
+   ],
+   "min_time_s": 0.23546433599999972,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  }
+ ],
+ "definition": "F1_B = median of 5 process values (GFLOP/s); each process = 1 warm-up + 5 timed 4096^3 float32 NumPy matmuls (FLOPs = 2 n^3); T_B = 4, mask_B = CPUs 0-3 via experiments/launch.py"
+}
