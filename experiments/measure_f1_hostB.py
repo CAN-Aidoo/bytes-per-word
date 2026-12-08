@@ -1,6 +1,8 @@
 """F1 on Host B (PROTOCOL 3.4): 5 process runs of experiments/f1_gemm.py under experiments/launch.py.
 
-T_B = 4, mask_B = CPUs 0-3 (2026-11-09 Deviations entry). F1_B = median of the 5 process values (GFLOP/s); V9 for F1: CV <= 3%.
+T_B = 4, mask_B = CPUs 0-3 (2026-11-09 Deviations entry). Default: F1_B = median of the 5 process values (GFLOP/s), V9 for F1 CV <= 3%.
+With --blocks N (2026-12-07 Deviations entry): N blocks of --runs process runs, --gap-min minutes apart; F1_B = median of all N x runs
+process values (15 for N = 3) and V9 passes if their CV is <= 10%.
 Run with the Host B venv (pinned NumPy): ~/hostB-work/venv/bin/python experiments/measure_f1_hostB.py --out <json>.
 Writes JSON to --out only. Reports; never edits PROTOCOL.
 """
@@ -10,6 +12,7 @@ import os
 import statistics
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 T_B = 4
@@ -35,16 +38,29 @@ def one_run():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--runs", type=int, default=5)
+    ap.add_argument("--runs", type=int, default=5, help="process runs per block")
+    ap.add_argument("--blocks", type=int, default=1, help="number of blocks (3 under the 2026-12-07 rule)")
+    ap.add_argument("--gap-min", type=float, default=10.0, help="minutes between blocks")
     a = ap.parse_args()
     s0 = steal()
-    runs = [one_run() for _ in range(a.runs)]
+    runs, blocks = [], []
+    for i in range(a.blocks):
+        if i:
+            time.sleep(a.gap_min * 60)
+        started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        blk = [one_run() for _ in range(a.runs)]
+        runs += blk
+        blocks.append({"started_utc": started, "process_values": [r["gflops_median"] for r in blk],
+                       "median": statistics.median(r["gflops_median"] for r in blk)})
+        print(f"block {i + 1} done {started}", file=sys.stderr, flush=True)
     s1 = steal()
     vals = [r["gflops_median"] for r in runs]
     cv = 100.0 * statistics.pstdev(vals) / statistics.mean(vals)
+    limit = 10.0 if a.blocks > 1 else 3.0
     res = {
-        "frozen": False, "threads": T_B, "mask_cpus": MASK_B, "runs_n": a.runs,
-        "F1_B_gflops": statistics.median(vals), "process_values": vals, "cv_pct": cv, "V9_F1_pass": cv <= 3.0,
+        "frozen": False, "threads": T_B, "mask_cpus": MASK_B, "runs_n": len(runs), "blocks": blocks, "gap_min": a.gap_min,
+        "F1_B_gflops": statistics.median(vals), "process_values": vals, "cv_pct": cv, "V9_limit_pct": limit,
+        "V9_F1_pass": cv <= limit,
         "numpy": runs[0]["numpy"],
         "V12_openblas_named": all(r["openblas_in_config"] for r in runs),
         "V11_pass": all(r["affinity_ok"] for r in runs),
@@ -52,13 +68,13 @@ def main():
         "steal_pct_of_cpu_time": 100.0 * (s1[0] - s0[0]) / max(1, s1[1] - s0[1]),
         "show_config": runs[0]["show_config"],
         "runs": [{k: v for k, v in r.items() if k != "show_config"} for r in runs],
-        "definition": "F1_B = median of 5 process values (GFLOP/s); each process = 1 warm-up + 5 timed 4096^3 float32 NumPy "
+        "definition": "F1_B = median of all process values (GFLOP/s); each process = 1 warm-up + 5 timed 4096^3 float32 NumPy "
                       "matmuls (FLOPs = 2 n^3); T_B = 4, mask_B = CPUs 0-3 via experiments/launch.py",
     }
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w") as f:
         json.dump(res, f, indent=1)
-    print(json.dumps({k: res[k] for k in ("F1_B_gflops", "process_values", "cv_pct", "V9_F1_pass", "numpy", "V12_openblas_named",
+    print(json.dumps({k: res[k] for k in ("F1_B_gflops", "process_values", "cv_pct", "V9_limit_pct", "V9_F1_pass", "numpy", "V12_openblas_named",
                                           "V11_pass", "all_returncode_0", "steal_pct_of_cpu_time")}, indent=1))
     return 0
 
