@@ -264,6 +264,7 @@ class Run:
         self.sid = dt.datetime.now(dt.timezone.utc).strftime("S%Y%m%dT%H%M%SZ")
         self.t0 = time.time()
         self.events = []
+        self.skip = {x for x in (getattr(a, "skip", "") or "").split(",") if x}
 
     def log(self, msg):
         line = f"{now()} {self.sid} [B] {msg}"
@@ -392,7 +393,11 @@ class Run:
         for model, quant in GA.GRID:
             cid = f"B_{model}_{quant}_d0"
             st = self.state["cells"].get(cid, {})
-            if st.get("status") in ("complete", "failed", "ineligible_rule1", "DNF_final"):
+            if st.get("status") in ("complete", "failed", "ineligible_rule1", "DNF_final", "skipped_by_author"):
+                continue
+            if f"{model}:{quant}" in self.skip:
+                self.state["cells"][cid] = {"status": "skipped_by_author", "note": self.a.skip_note}
+                self.log(f"{cid}: planned cell NOT run, skipped at the author's request ({self.a.skip_note})")
                 continue
             if st.get("status") == "running":  # resumed: the file may have been deleted, the ledger row exists
                 path, row = self.obtain(model, quant)
@@ -679,6 +684,8 @@ def main(argv=None):
     ap.add_argument("--multiple", type=int, choices=[4, 8], help="DRAM-residency multiple for this host (V5); required for grid")
     ap.add_argument("--max-hours", type=float, default=0.0, help="stop starting rounds after this many hours (0 = no limit)")
     ap.add_argument("--reference", default=DEFAULT_REFERENCE, help="hardware reference file (PROTOCOL 3.1 per-session re-check)")
+    ap.add_argument("--skip", default="", help="grid: comma list of Model:Quant planned cells NOT to run (recorded as skipped_by_author)")
+    ap.add_argument("--skip-note", default="author's decision", help="reason recorded for --skip")
     ap.add_argument("--files", help="fetch only: comma list of Model:Quant, e.g. Qwen3-4B:Q4_K_M,Qwen3-1.7B:F16")
     ap.add_argument("--write-reference", action="store_true")
     ap.add_argument("--force", action="store_true")
