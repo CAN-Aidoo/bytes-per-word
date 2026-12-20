@@ -618,7 +618,7 @@ def dry_run(a, order):
         def find(self, repo, quant):
             return "0" * 40, f"{repo.split('/')[1][:-5]}-{quant}.gguf", None, 1000
 
-        def download(self, repo, rev, fname, dest, expected_sha=None):
+        def download(self, repo, rev, fname, dest, expected_sha=None, size=None):
             open(dest, "wb").write(os.urandom(1000))
             return sha256(dest)
 
