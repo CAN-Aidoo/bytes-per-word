@@ -25,6 +25,18 @@
    "licence": "Apache-2.0",
    "downloaded_utc": "2026-12-20T02:18:51Z",
    "host": "B"
+  },
+  "/root/hostB-models/Qwen3-1.7B-Q8_0.gguf": {
+   "model": "Qwen3-1.7B",
+   "quant": "Q8_0",
+   "repo": "ggml-org/Qwen3-1.7B-GGUF",
+   "revision_commit": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
+   "filename": "Qwen3-1.7B-Q8_0.gguf",
+   "bytes": 2165039200,
+   "sha256": "9860780f3a1fab1f8f909a1b549ea3e62c22d19ab1a492b3a1026b38c5bd3ec3",
+   "licence": "Apache-2.0",
+   "downloaded_utc": "2026-12-20T03:36:42Z",
+   "host": "B"
   }
  },
  "revisions": {

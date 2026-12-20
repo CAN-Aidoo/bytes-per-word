@@ -42,3 +42,6 @@
 - 2026-12-20T02:15:29Z S20261220T021208Z [B] download ggml-org/Qwen3-4B-GGUF@2f3b082b1356/Qwen3-4B-Q8_0.gguf (4280405120 bytes)
 - 2026-12-20T02:17:58Z S20261220T021758Z [B] download ggml-org/Qwen3-4B-GGUF@2f3b082b1356/Qwen3-4B-Q8_0.gguf (4280405120 bytes)
 - 2026-12-20T02:18:51Z S20261220T021758Z [B] fetched /root/hostB-models/Qwen3-4B-Q8_0.gguf (4280405120 bytes, sha256 865fbdcb8119c5cd5ba557b139d49351aa2c4e33bf93bdd7b08e24b573dd1dd4)
+- 2026-12-20T03:35:26Z S20261220T033525Z [B] download ggml-org/Qwen3-1.7B-GGUF@daeb8e2d528a/Qwen3-1.7B-Q8_0.gguf (2165039200 bytes)
+- 2026-12-20T03:36:42Z S20261220T033525Z [B] fetched /root/hostB-models/Qwen3-1.7B-Q8_0.gguf (2165039200 bytes, sha256 9860780f3a1fab1f8f909a1b549ea3e62c22d19ab1a492b3a1026b38c5bd3ec3)
+- 2026-12-20T03:36:42Z S20261220T033642Z [B] download development model smollm2-360m-instruct-q8_0.gguf at 593b5a2e04c8
