@@ -8,6 +8,7 @@ Subcommands (run with the Host B venv: ~/hostB-work/venv/bin/python experiments/
                               path); llama-bench build (V1, V2);
                               disk, memory, Hugging Face reachability; RAM forecast. --write-reference records THIS machine as
                               the Host B reference: that is a decision for the author, the script never does it by itself.
+  fetch --files M:Q[,M:Q]     download (resumable, SHA-256 checked, MODELS.csv rows) without measuring anything
   v8                          V8 repeatability: development model, 5 rounds, between-round CV <= 1.5%
   v10                         V10 residency: peak RSS >= 0.95 x file size with -lm none, and no paging (pswpin) in the run
   f2                          F2_B: llama-bench -p 512 -n 0 on the calibration file (pp512), F2_B = 2 * P_active(cal) * pp512
@@ -668,7 +669,7 @@ def cmd_check(a, facts):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["check", "v8", "v10", "f2", "grid"])
+    ap.add_argument("cmd", choices=["check", "fetch", "v8", "v10", "f2", "grid"])
     ap.add_argument("--bench", default=DEFAULT_BENCH)
     ap.add_argument("--models-dir", default=os.path.expanduser("~/hostB-models"))
     ap.add_argument("--results-dir", default=os.path.join(ROOT, "results"))
@@ -678,6 +679,7 @@ def main(argv=None):
     ap.add_argument("--multiple", type=int, choices=[4, 8], help="DRAM-residency multiple for this host (V5); required for grid")
     ap.add_argument("--max-hours", type=float, default=0.0, help="stop starting rounds after this many hours (0 = no limit)")
     ap.add_argument("--reference", default=DEFAULT_REFERENCE, help="hardware reference file (PROTOCOL 3.1 per-session re-check)")
+    ap.add_argument("--files", help="fetch only: comma list of Model:Quant, e.g. Qwen3-4B:Q4_K_M,Qwen3-1.7B:F16")
     ap.add_argument("--write-reference", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="grid only: simulated rounds, files and hardware in a temporary folder")
@@ -689,6 +691,14 @@ def main(argv=None):
     facts = host_facts()
     if a.cmd == "check":
         return cmd_check(a, facts)
+    if a.cmd == "fetch":  # download at the pinned revision, SHA-256 against the Hugging Face LFS hash, rows in MODELS.csv
+        os.makedirs(a.models_dir, exist_ok=True)
+        run = Run(a, None, GA.HF({}, a.models_csv), facts)
+        for spec in (a.files or "").split(","):
+            model, quant = spec.split(":")
+            path, row = run.obtain(model, quant)
+            run.log(f"fetched {path} ({row['bytes']} bytes, sha256 {row['sha256']})")
+        return 0
     problems = build_problems(a.bench) + reference_problems(facts, a.reference)
     if a.cmd == "grid" and not a.multiple:
         problems.append("--multiple 4 or 8 is required (the V5 outcome for this host)")
