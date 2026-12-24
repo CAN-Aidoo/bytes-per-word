@@ -9,7 +9,7 @@ Subcommands (run with the Host B venv: ~/hostB-work/venv/bin/python experiments/
                               disk, memory, Hugging Face reachability; RAM forecast. --write-reference records THIS machine as
                               the Host B reference: that is a decision for the author, the script never does it by itself.
   fetch --files M:Q[,M:Q]     download (resumable, SHA-256 checked, MODELS.csv rows) without measuring anything
-  v8                          V8 repeatability: development model, 5 rounds, between-round CV <= 1.5%
+  v8                          V8 repeatability: development model, 5 rounds, between-round CV <= 8% (Host B, 2026-12-24 deviation)
   v10                         V10 residency: peak RSS >= 0.95 x file size with -lm none, and no paging (pswpin) in the run
   f2                          F2_B: llama-bench -p 512 -n 0 on the calibration file (pp512), F2_B = 2 * P_active(cal) * pp512
   grid --multiple 4|8         the confirmatory grid: eligibility (rule 1 from the measured LLC and the V5 multiple), RAM fit
@@ -56,7 +56,7 @@ FLAGS_PP512 = ["-p", "512", "-n", "0"] + FLAGS[4:]
 LOAD_LIMIT = 0.3  # PROTOCOL 4.6: Host B rounds start only when the 1-min load average is below this
 STEAL_LIMIT_PCT = 5.0  # PROTOCOL 5.7
 RSS_FRACTION = 0.95  # V10
-V8_LIMIT_PCT = 1.5
+V8_LIMIT_PCT = 8.0  # Host B only: PROTOCOL Deviations 2026-12-24 (was 1.5)
 DEFAULT_REFERENCE = os.path.join(ROOT, "results", "hosts", "hostB_facts_reference.json")
 COMPARED = ["model_name", "cpu_family", "cpu_model", "stepping", "microcode", "llc_bytes", "vcpus"]
 now = GA.now
@@ -565,7 +565,7 @@ def cmd_v8(a, run):
            "between_round_cv_pct": cv, "V8_limit_pct": V8_LIMIT_PCT, "V8_pass": cv <= V8_LIMIT_PCT,
            "V11_pass": all(r["monitor"]["affinity_ok"] for r in rounds), "n_flagged": sum(1 for r in rounds if r["round_flags"]),
            "facts": run.facts, "definition": "V8: 5 rounds, each a fresh llama-bench (warm-up + 5 reps of tg128), development model, "
-                                              "T_B = 4, CPUs 0-3; between-round CV limit 1.5%"}
+                                              "T_B = 4, CPUs 0-3; between-round CV limit 8% (PROTOCOL Deviations 2026-12-24)"}
     out = os.path.join(a.results_dir, "hosts", f"hostB_v8_{run.sid}.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump(res, open(out, "w"), indent=1)

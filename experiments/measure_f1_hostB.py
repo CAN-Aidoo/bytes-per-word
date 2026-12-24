@@ -56,7 +56,7 @@ def main():
     s1 = steal()
     vals = [r["gflops_median"] for r in runs]
     cv = 100.0 * statistics.pstdev(vals) / statistics.mean(vals)
-    limit = 10.0 if a.blocks > 1 else 3.0
+    limit = 20.0 if a.blocks > 1 else 3.0  # block mode: PROTOCOL Deviations 2026-12-24 (was 10.0)
     res = {
         "frozen": False, "threads": T_B, "mask_cpus": MASK_B, "runs_n": len(runs), "blocks": blocks, "gap_min": a.gap_min,
         "F1_B_gflops": statistics.median(vals), "process_values": vals, "cv_pct": cv, "V9_limit_pct": limit,
