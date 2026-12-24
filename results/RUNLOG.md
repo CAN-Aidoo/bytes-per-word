@@ -37,3 +37,11 @@
 - 2026-11-10T13:54:54Z S20261110T111709Z deleted Qwen3-0.6B-Q8_0.gguf (hash and revision recorded, re-obtainable)
 - 2026-11-10T13:55:48Z S20261110T111709Z sentinel closing: 19.754344 tok/s (deviation from opening sentinel: 4.260569828928877)
 - 2026-11-10T13:55:48Z S20261110T111709Z session end; cells still to run: ['A_Qwen3-4B_Q8_0_d0', 'A_Qwen3-1.7B_Q4_K_M_d0', 'A_Qwen3-1.7B_F16_d0']
+- 2026-12-20T02:12:08Z S20261220T021208Z [B] download ggml-org/Qwen3-4B-GGUF@2f3b082b1356/Qwen3-4B-Q4_K_M.gguf (2497280640 bytes)
+- 2026-12-20T02:15:29Z S20261220T021208Z [B] fetched /root/hostB-models/Qwen3-4B-Q4_K_M.gguf (2497280640 bytes, sha256 ab27b9bfa375a178d6cba48f3ad892b94b7739659dcc7aae8058ce0ffed6b328)
+- 2026-12-20T02:15:29Z S20261220T021208Z [B] download ggml-org/Qwen3-4B-GGUF@2f3b082b1356/Qwen3-4B-Q8_0.gguf (4280405120 bytes)
+- 2026-12-20T02:17:58Z S20261220T021758Z [B] download ggml-org/Qwen3-4B-GGUF@2f3b082b1356/Qwen3-4B-Q8_0.gguf (4280405120 bytes)
+- 2026-12-20T02:18:51Z S20261220T021758Z [B] fetched /root/hostB-models/Qwen3-4B-Q8_0.gguf (4280405120 bytes, sha256 865fbdcb8119c5cd5ba557b139d49351aa2c4e33bf93bdd7b08e24b573dd1dd4)
+- 2026-12-20T03:35:26Z S20261220T033525Z [B] download ggml-org/Qwen3-1.7B-GGUF@daeb8e2d528a/Qwen3-1.7B-Q8_0.gguf (2165039200 bytes)
+- 2026-12-20T03:36:42Z S20261220T033525Z [B] fetched /root/hostB-models/Qwen3-1.7B-Q8_0.gguf (2165039200 bytes, sha256 9860780f3a1fab1f8f909a1b549ea3e62c22d19ab1a492b3a1026b38c5bd3ec3)
+- 2026-12-20T03:36:42Z S20261220T033642Z [B] download development model smollm2-360m-instruct-q8_0.gguf at 593b5a2e04c8

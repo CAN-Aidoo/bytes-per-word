@@ -46,9 +46,19 @@ echo "$STREAM_SHA  bw/stream.c" | sha256sum -c -
 cp "$REPO_ROOT/experiments/bw/make_b2.py" "$REPO_ROOT/experiments/bw/stream_read.c" bw/
 python3 bw/make_b2.py bw/stream.c bw/stream_b2.c
 gcc -O3 -march=native -fopenmp bw/stream_read.c -o bw/stream_read -lm
-# B2 arrays must be >= 4 x LLC (PROTOCOL 3.3: Host B >= 1040 MiB per array); STREAM's default 10M doubles (76 MiB) sits inside
-# the 260 MiB L3. 140e6 doubles = 1068 MiB per array; three static arrays exceed 2 GiB, hence -mcmodel=medium.
-gcc -O3 -march=native -fopenmp -mcmodel=medium -DSTREAM_ARRAY_SIZE=140000000 bw/stream_b2.c -o bw/stream_b2 -lm
+# B2 arrays must be >= 4 x LLC (PROTOCOL 3.3), and STREAM's default 10M doubles sits inside the L3. The array size is taken from the
+# LLC of THIS machine (sysfs), rounded up to a whole million doubles plus one million; three static arrays exceed 2 GiB, hence
+# -mcmodel=medium. (140e6 doubles was right only for the earlier 260 MiB L3 container.)
+LLC_BYTES=0
+for d in /sys/devices/system/cpu/cpu0/cache/index*; do
+  if [ "$(cat "$d/level")" = "3" ]; then
+    sz="$(cat "$d/size")"; case "$sz" in *K) LLC_BYTES=$(( ${sz%K} * 1024 ));; *M) LLC_BYTES=$(( ${sz%M} * 1048576 ));; esac
+  fi
+done
+[ "$LLC_BYTES" -gt 0 ] || { echo "cannot read the L3 size from sysfs"; exit 1; }
+ELEMS=$(( ( (4 * LLC_BYTES / 8 + 999999) / 1000000 + 1 ) * 1000000 ))
+echo "LLC $LLC_BYTES bytes -> STREAM_ARRAY_SIZE $ELEMS ($(( ELEMS * 8 / 1048576 )) MiB per array)"
+gcc -O3 -march=native -fopenmp -mcmodel=medium -DSTREAM_ARRAY_SIZE=$ELEMS bw/stream_b2.c -o bw/stream_b2 -lm
 ls -l bw
 echo "quick smoke test (not a measurement): B1 64 MiB, 2 threads"
 OMP_NUM_THREADS=2 ./bw/stream_read 64 | head -c 400; echo

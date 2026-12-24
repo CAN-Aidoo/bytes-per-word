@@ -1,0 +1,268 @@
+{
+ "frozen": false,
+ "threads": 4,
+ "mask_cpus": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "gap_min": 10.0,
+ "B1_B_gbps": 45.5994,
+ "B1_B_at_8xLLC_gbps": 46.5188,
+ "B2_B_gbps": 44.6869,
+ "block_medians_B1_4xLLC": [
+  44.3398,
+  45.4578,
+  48.9105
+ ],
+ "checks": {
+  "V5_plateau_diff_pct": 1.9764052383122437,
+  "V5_pass": true,
+  "V9_B1_cv_pct_15runs": 4.430164024874102,
+  "V9_B1_pass": true,
+  "V9_B2_cv_pct": 2.3024753037287273,
+  "V9_B2_pass": true,
+  "V11_pass": true,
+  "V13_min_ticks": 40322.7,
+  "V13_pass": true,
+  "checksums_ok": true,
+  "steal_pct_of_cpu_time": 0.04873812733415982,
+  "gating_pass": true
+ },
+ "blocks": [
+  {
+   "started_utc": "2026-12-20T02:55:09Z",
+   "B1_4xLLC": [
+    {
+     "gbps": 44.2159,
+     "min_ticks": 43912.0,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 44.6745,
+     "min_ticks": 44820.3,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 44.3398,
+     "min_ticks": 44935.0,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 45.7312,
+     "min_ticks": 44857.6,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 44.1277,
+     "min_ticks": 45030.3,
+     "checksum_ok": true,
+     "affinity_ok": true
+    }
+   ],
+   "B1_8xLLC": [
+    {
+     "gbps": 46.5188,
+     "min_ticks": 86465.4,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 45.8265,
+     "min_ticks": 80897.6,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 48.6096,
+     "min_ticks": 80787.8,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 44.8746,
+     "min_ticks": 84676.8,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 44.4225,
+     "min_ticks": 86714.7,
+     "checksum_ok": true,
+     "affinity_ok": true
+    }
+   ],
+   "B2": [
+    {
+     "gbps": 45.6978,
+     "min_ticks": 65963.0,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 46.0192,
+     "min_ticks": 85055.0,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 43.2128,
+     "min_ticks": 97409.0,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 44.093900000000005,
+     "min_ticks": 62532.0,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 44.6869,
+     "min_ticks": 57408.0,
+     "checksum_ok": true,
+     "affinity_ok": true
+    }
+   ]
+  },
+  {
+   "started_utc": "2026-12-20T03:06:04Z",
+   "B1_4xLLC": [
+    {
+     "gbps": 45.0523,
+     "min_ticks": 42216.1,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 45.5994,
+     "min_ticks": 44323.2,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 45.1222,
+     "min_ticks": 44907.9,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 45.4578,
+     "min_ticks": 43763.2,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 47.1685,
+     "min_ticks": 43662.6,
+     "checksum_ok": true,
+     "affinity_ok": true
+    }
+   ],
+   "B1_8xLLC": [
+    {
+     "gbps": 47.8408,
+     "min_ticks": 80464.5,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 51.4953,
+     "min_ticks": 77259.5,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 43.8431,
+     "min_ticks": 89405.2,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 49.808,
+     "min_ticks": 82957.0,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 42.8562,
+     "min_ticks": 85173.7,
+     "checksum_ok": true,
+     "affinity_ok": true
+    }
+   ]
+  },
+  {
+   "started_utc": "2026-12-20T03:16:23Z",
+   "B1_4xLLC": [
+    {
+     "gbps": 47.8896,
+     "min_ticks": 42128.1,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 49.642,
+     "min_ticks": 41439.3,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 50.9851,
+     "min_ticks": 40322.7,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 46.7121,
+     "min_ticks": 41972.1,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 48.9105,
+     "min_ticks": 41411.2,
+     "checksum_ok": true,
+     "affinity_ok": true
+    }
+   ],
+   "B1_8xLLC": [
+    {
+     "gbps": 47.8422,
+     "min_ticks": 83391.8,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 46.1876,
+     "min_ticks": 84536.6,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 31.946,
+     "min_ticks": 90082.2,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 50.1344,
+     "min_ticks": 82492.0,
+     "checksum_ok": true,
+     "affinity_ok": true
+    },
+    {
+     "gbps": 49.0072,
+     "min_ticks": 80700.7,
+     "checksum_ok": true,
+     "affinity_ok": true
+    }
+   ]
+  }
+ ]
+}

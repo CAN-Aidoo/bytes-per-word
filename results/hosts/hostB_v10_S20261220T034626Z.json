@@ -1,0 +1,105 @@
+{
+ "model": "smollm2-360m-instruct-q8_0.gguf",
+ "host": "B",
+ "session": "S20261220T034626Z",
+ "file_bytes": 386404992,
+ "peak_rss_bytes": 523370496,
+ "peak_over_file": 1.3544610106900483,
+ "V10_residency_pass": true,
+ "pswpin_delta": 0,
+ "V10_paging_pass": true,
+ "round": {
+  "failed": false,
+  "value_toks": 91.247698,
+  "samples": [
+   91.9511,
+   91.8117,
+   90.7466,
+   89.5649,
+   92.1642
+  ],
+  "pre": {
+   "load1": 0.29,
+   "avail_gib": 15.25,
+   "mhz": [
+    2300.0,
+    2300.0,
+    2300.0,
+    2300.0
+   ],
+   "temps_c": null,
+   "pswpin": 0,
+   "steal": 560,
+   "total": 1271237
+  },
+  "post": {
+   "load1": 0.59,
+   "avail_gib": 15.17,
+   "mhz": [
+    2300.0,
+    2300.0,
+    2300.0,
+    2300.0
+   ],
+   "temps_c": null,
+   "pswpin": 0,
+   "steal": 569,
+   "total": 1274153
+  },
+  "monitor": {
+   "min_avail_gib": 14.75,
+   "peak_rss_bytes": 523370496,
+   "affinity_ok": true
+  },
+  "start_flagged_not_quiet": false,
+  "round_flags": [],
+  "pswpin_delta": 0,
+  "steal_pct": 0.309,
+  "returncode": 0,
+  "backends": "CPU",
+  "build_commit": "3259ab6",
+  "cpu_mask": "0xf",
+  "cpu_strict": true,
+  "n_threads": 4,
+  "duration_s": 7.3,
+  "time_utc": "2026-12-20T03:47:38Z",
+  "attempt": 1
+ },
+ "facts": {
+  "time_utc": "2026-12-20T03:46:26Z",
+  "model_name": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cpu_family": "6",
+  "cpu_model": "167",
+  "stepping": "1",
+  "microcode": "0x1",
+  "vcpus": 4,
+  "llc_bytes": 528482304,
+  "mem_total_bytes": 16868483072,
+  "hypervisor": true,
+  "isa": [
+   "amx_bf16",
+   "amx_int8",
+   "amx_tile",
+   "avx2",
+   "avx512_bf16",
+   "avx512_bitalg",
+   "avx512_fp16",
+   "avx512_vbmi2",
+   "avx512_vnni",
+   "avx512_vpopcntdq",
+   "avx512bw",
+   "avx512cd",
+   "avx512dq",
+   "avx512f",
+   "avx512ifma",
+   "avx512vbmi",
+   "avx512vl",
+   "avx_vnni"
+  ],
+  "kernel": "6.18.44-fc-v3140",
+  "os": "Ubuntu 24.04.5 LTS",
+  "thp": "always [madvise] never",
+  "python": "3.13.18"
+ },
+ "definition": "V10 on Host B: peak RSS of llama-bench >= 0.95 x file size with -lm none; pswpin does not increase in the run"
+}

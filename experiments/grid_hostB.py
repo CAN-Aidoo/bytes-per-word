@@ -8,7 +8,8 @@ Subcommands (run with the Host B venv: ~/hostB-work/venv/bin/python experiments/
                               path); llama-bench build (V1, V2);
                               disk, memory, Hugging Face reachability; RAM forecast. --write-reference records THIS machine as
                               the Host B reference: that is a decision for the author, the script never does it by itself.
-  v8                          V8 repeatability: development model, 5 rounds, between-round CV <= 1.5%
+  fetch --files M:Q[,M:Q]     download (resumable, SHA-256 checked, MODELS.csv rows) without measuring anything
+  v8                          V8 repeatability: development model, 5 rounds, between-round CV <= 8% (Host B, 2026-12-24 deviation)
   v10                         V10 residency: peak RSS >= 0.95 x file size with -lm none, and no paging (pswpin) in the run
   f2                          F2_B: llama-bench -p 512 -n 0 on the calibration file (pp512), F2_B = 2 * P_active(cal) * pp512
   grid --multiple 4|8         the confirmatory grid: eligibility (rule 1 from the measured LLC and the V5 multiple), RAM fit
@@ -55,7 +56,7 @@ FLAGS_PP512 = ["-p", "512", "-n", "0"] + FLAGS[4:]
 LOAD_LIMIT = 0.3  # PROTOCOL 4.6: Host B rounds start only when the 1-min load average is below this
 STEAL_LIMIT_PCT = 5.0  # PROTOCOL 5.7
 RSS_FRACTION = 0.95  # V10
-V8_LIMIT_PCT = 1.5
+V8_LIMIT_PCT = 8.0  # Host B only: PROTOCOL Deviations 2026-12-24 (was 1.5)
 DEFAULT_REFERENCE = os.path.join(ROOT, "results", "hosts", "hostB_facts_reference.json")
 COMPARED = ["model_name", "cpu_family", "cpu_model", "stepping", "microcode", "llc_bytes", "vcpus"]
 now = GA.now
@@ -263,6 +264,7 @@ class Run:
         self.sid = dt.datetime.now(dt.timezone.utc).strftime("S%Y%m%dT%H%M%SZ")
         self.t0 = time.time()
         self.events = []
+        self.skip = {x for x in (getattr(a, "skip", "") or "").split(",") if x}
 
     def log(self, msg):
         line = f"{now()} {self.sid} [B] {msg}"
@@ -391,7 +393,11 @@ class Run:
         for model, quant in GA.GRID:
             cid = f"B_{model}_{quant}_d0"
             st = self.state["cells"].get(cid, {})
-            if st.get("status") in ("complete", "failed", "ineligible_rule1", "DNF_final"):
+            if st.get("status") in ("complete", "failed", "ineligible_rule1", "DNF_final", "skipped_by_author"):
+                continue
+            if f"{model}:{quant}" in self.skip:
+                self.state["cells"][cid] = {"status": "skipped_by_author", "note": self.a.skip_note}
+                self.log(f"{cid}: planned cell NOT run, skipped at the author's request ({self.a.skip_note})")
                 continue
             if st.get("status") == "running":  # resumed: the file may have been deleted, the ledger row exists
                 path, row = self.obtain(model, quant)
@@ -559,7 +565,7 @@ def cmd_v8(a, run):
            "between_round_cv_pct": cv, "V8_limit_pct": V8_LIMIT_PCT, "V8_pass": cv <= V8_LIMIT_PCT,
            "V11_pass": all(r["monitor"]["affinity_ok"] for r in rounds), "n_flagged": sum(1 for r in rounds if r["round_flags"]),
            "facts": run.facts, "definition": "V8: 5 rounds, each a fresh llama-bench (warm-up + 5 reps of tg128), development model, "
-                                              "T_B = 4, CPUs 0-3; between-round CV limit 1.5%"}
+                                              "T_B = 4, CPUs 0-3; between-round CV limit 8% (PROTOCOL Deviations 2026-12-24)"}
     out = os.path.join(a.results_dir, "hosts", f"hostB_v8_{run.sid}.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump(res, open(out, "w"), indent=1)
@@ -668,7 +674,7 @@ def cmd_check(a, facts):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["check", "v8", "v10", "f2", "grid"])
+    ap.add_argument("cmd", choices=["check", "fetch", "v8", "v10", "f2", "grid"])
     ap.add_argument("--bench", default=DEFAULT_BENCH)
     ap.add_argument("--models-dir", default=os.path.expanduser("~/hostB-models"))
     ap.add_argument("--results-dir", default=os.path.join(ROOT, "results"))
@@ -678,6 +684,9 @@ def main(argv=None):
     ap.add_argument("--multiple", type=int, choices=[4, 8], help="DRAM-residency multiple for this host (V5); required for grid")
     ap.add_argument("--max-hours", type=float, default=0.0, help="stop starting rounds after this many hours (0 = no limit)")
     ap.add_argument("--reference", default=DEFAULT_REFERENCE, help="hardware reference file (PROTOCOL 3.1 per-session re-check)")
+    ap.add_argument("--skip", default="", help="grid: comma list of Model:Quant planned cells NOT to run (recorded as skipped_by_author)")
+    ap.add_argument("--skip-note", default="author's decision", help="reason recorded for --skip")
+    ap.add_argument("--files", help="fetch only: comma list of Model:Quant, e.g. Qwen3-4B:Q4_K_M,Qwen3-1.7B:F16")
     ap.add_argument("--write-reference", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="grid only: simulated rounds, files and hardware in a temporary folder")
@@ -689,6 +698,14 @@ def main(argv=None):
     facts = host_facts()
     if a.cmd == "check":
         return cmd_check(a, facts)
+    if a.cmd == "fetch":  # download at the pinned revision, SHA-256 against the Hugging Face LFS hash, rows in MODELS.csv
+        os.makedirs(a.models_dir, exist_ok=True)
+        run = Run(a, None, GA.HF({}, a.models_csv), facts)
+        for spec in (a.files or "").split(","):
+            model, quant = spec.split(":")
+            path, row = run.obtain(model, quant)
+            run.log(f"fetched {path} ({row['bytes']} bytes, sha256 {row['sha256']})")
+        return 0
     problems = build_problems(a.bench) + reference_problems(facts, a.reference)
     if a.cmd == "grid" and not a.multiple:
         problems.append("--multiple 4 or 8 is required (the V5 outcome for this host)")
