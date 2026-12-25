@@ -13,7 +13,8 @@ Stages:
 
   python analysis/analyse.py freeze --model <Qwen3-1.7B-Q8_0.gguf>
   python analysis/analyse.py hostB
-  python analysis/analyse.py all            # default; never runs freeze or hostB
+  python analysis/analyse.py all            # default; never runs freeze, hostB or confirm
+  python analysis/analyse.py confirm        # Appendix H cells; refuses unless G2 is approved in .lab/gates.json
 Set BPW_ROOT to run against another tree (used for synthetic tests outside the repository).
 """
 import argparse
@@ -74,11 +75,14 @@ if __name__ == "__main__":
     p.add_argument("--force", action="store_true")
     sub.add_parser("hostB")
     sub.add_parser("all")
+    sub.add_parser("confirm")
     a = ap.parse_args()
     if a.stage == "freeze":
         r = freeze(a.model, a.force)
         print(json.dumps({k: r[k] for k in ("eta", "eta_prime", "eta_prime2")}, indent=1))
     elif a.stage == "hostB":
         stages.freeze_hostB(ROOT)
+    elif a.stage == "confirm":
+        stages.confirm(ROOT)
     else:
         stages.run_all(ROOT)

@@ -376,3 +376,63 @@ def write_numbers(root, res, cells):
     mac("LlamaCommit", "3259ab6e5dd86fad1931962d784702cb53c7877b")
     with open(os.path.join(root, "paper", "numbers.tex"), "w") as f:
         f.write("\n".join(L) + "\n")
+
+
+# ---------------------------------------------------------------- confirmation set (Appendix H); runs only after G2
+def confirm(root):
+    """Score the held-out confirmation cells (Appendix H). Not part of `all`. Refuses unless .lab/gates.json shows G2 approved.
+
+    Inputs (written by the confirmation runner, same formats as the grid): results/raw/heldout/<A|B>/state.json {"cells": {id: {"status"}}},
+    cell files under results/raw/heldout/<host>/<id>/ (Host A block files, Host B *_cell.json), and heldout/CELLS.csv with columns
+    cell,D_bytes,P_active (same definition as experiments/CELLS.csv). eta, eta' and the host constants are the frozen ones; nothing is refit.
+    Decision per host: point MAPE of the bytes predictor <= 20.0% over completed eligible cells, 5.7 completeness rule, and a host with
+    fewer than 2 completed eligible cells is "confirmation not evaluable".
+    """
+    g = _j(root, ".lab", "gates.json")
+    if g.get("G2", {}).get("status") != "approved":
+        sys.exit("G2 is not approved in .lab/gates.json: the confirmation set stays closed.")
+    fz = _j(root, "results", "frozen_constants.json")
+    hb = _j(root, "results", "hostB_constants.json")
+    eta = fz["eta"]
+    b1 = {"A": fz["inputs"]["B1_A_Bps"], "B": hb["B1_B_Bps"]}
+    dp = {}
+    with open(os.path.join(root, "heldout", "CELLS.csv"), newline="") as f:
+        for r in csv.DictReader(f):
+            if r.get("D_bytes"):
+                dp[r["cell"]] = float(r["D_bytes"])
+    out = {}
+    for h in "AB":
+        st = _j(root, "results", "raw", "heldout", h, "state.json")["cells"]
+        bad = [(c, v["status"]) for c, v in st.items() if v["status"] not in DONE_B]
+        if bad:
+            sys.exit("GUARD: undecided confirmation cells: " + ", ".join(f"{c}={s}" for c, s in bad))
+        apes, cells = [], {}
+        for cid, v in st.items():
+            if v["status"] != "complete":
+                continue
+            d = os.path.join(root, "results", "raw", "heldout", h, cid)
+            if h == "A":
+                b, _ = _select_A_block(d)
+            else:
+                b = _j(root, "results", "raw", "heldout", h, cid, os.path.basename(sorted(glob.glob(os.path.join(d, "*_cell.json")))[-1]))
+            if cid not in dp:
+                sys.exit(f"no D_bytes row for {cid} in heldout/CELLS.csv")
+            y = float(np.mean(b["values"]))
+            a = ape(eta * b1[h] / dp[cid], y)
+            apes.append(a)
+            cells[cid] = {"y": y, "pred_bytes": eta * b1[h] / dp[cid], "ape_bytes": a, "imprecise": bool(b["imprecise"])}
+        failed = sum(1 for v in st.values() if v["status"] == "failed")
+        planned = len(apes) + failed
+        need = math.ceil(0.75 * planned) if planned else 0
+        r = {"planned": planned, "completed": len(apes), "needed": need, "cells": cells}
+        if len(apes) < 2 or len(apes) < need:
+            r["decision"] = "confirmation_not_evaluable"
+        else:
+            r["mape_bytes_pct"] = 100 * float(np.mean(apes))
+            r["decision"] = "pass" if r["mape_bytes_pct"] <= MAPE_LIMIT else "fail_MAPE_above_20"
+        out[h] = r
+    outdir = os.path.join(root, "analysis", "tables")
+    os.makedirs(outdir, exist_ok=True)
+    with open(os.path.join(outdir, "confirmation_results.json"), "w") as f:
+        json.dump(out, f, indent=1, sort_keys=True)
+    print(json.dumps({h: out[h]["decision"] for h in out}, indent=1))
