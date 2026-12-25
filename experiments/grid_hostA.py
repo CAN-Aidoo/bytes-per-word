@@ -61,6 +61,11 @@ QUANTIZE_LOCAL = {("Qwen3-0.6B", "Q4_K_M")}  # not in the repo: made with llama-
 T975 = {4: 2.776445105, 7: 2.364624252}  # t(0.975, n-1) for n = 5 and n = 8
 
 
+FILE_SIZES = {"Qwen3-0.6B": {"Q4_K_M": 0.48e9, "Q8_0": 0.81e9, "F16": 1.51e9},
+              "Qwen3-1.7B": {"Q4_K_M": 1.28e9, "Q8_0": 2.17e9, "F16": 4.07e9},
+              "Qwen3-4B": {"Q4_K_M": 2.5e9, "Q8_0": 4.28e9}}  # repo page sizes (PROTOCOL 3.5); advisory
+
+
 def now():
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -505,7 +510,7 @@ class Session:
 
 
 # ---------------------------------------------------------------- pre-flight
-def preflight(a):
+def preflight(a, order=None):
     import psutil
 
     problems, facts = [], {}
@@ -523,8 +528,14 @@ def preflight(a):
     if not os.path.exists(os.path.join(a.models_dir, DEV_FILE)):
         problems.append(f"development model {DEV_FILE} not found in {a.models_dir}")
     free = shutil.disk_usage(a.models_dir).free
-    if free < 6 * 2**30:
-        problems.append(f"only {free / 2**30:.1f} GiB free on the model drive (needs about 6 GiB for the largest file plus margin)")
+    # Whole grid: the fixed 6 GiB (unchanged). With --only: the largest selected file (repo size) plus the 1 GiB margin that
+    # check_disk() applies per file anyway.
+    need = 6 * 2**30
+    if a.only and order:
+        need = int(max(FILE_SIZES[m][q] for m, q in order) + MARGIN_BYTES)
+    if free < need:
+        problems.append(f"only {free / 2**30:.1f} GiB free on the model drive (needs about {need / 2**30:.1f} GiB for the "
+                        f"{'largest selected file' if a.only else 'largest file'} plus margin)")
     import cal_hostA
 
     if not os.path.exists(cal_hostA.BENCH):
@@ -553,9 +564,7 @@ def ram_forecast(a, order):
     import psutil
 
     avail = psutil.virtual_memory().available
-    sizes = {"Qwen3-0.6B": {"Q4_K_M": 0.48e9, "Q8_0": 0.81e9, "F16": 1.51e9},
-             "Qwen3-1.7B": {"Q4_K_M": 1.28e9, "Q8_0": 2.17e9, "F16": 4.07e9},
-             "Qwen3-4B": {"Q4_K_M": 2.5e9, "Q8_0": 4.28e9}}
+    sizes = FILE_SIZES
     out = []
     for m, q in order:
         need = sizes[m][q] + 0.05e9 + MARGIN_BYTES
@@ -586,7 +595,7 @@ def main(argv=None):
         order = [x for x in order if cell_id(*x) in want]
     if a.dry_run:
         return dry_run(a, order)
-    problems, facts = preflight(a)
+    problems, facts = preflight(a, order)
     avail, fc = ram_forecast(a, order)
     print(f"Frozen order (seed {SEED_ORDER}, calibration file excluded): {[c for c, _, _ in fc]}")
     print(f"Available memory now: {avail} GiB. RAM-fit forecast (needed GiB, fits now?):")
