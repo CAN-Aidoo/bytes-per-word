@@ -1,13 +1,13 @@
 {
- "time_utc": "2026-12-20T02:18:04Z",
- "model_name": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "time_utc": "2026-12-24T12:52:54Z",
+ "model_name": "Intel(R) Xeon(R) Processor @ 2.10GHz",
  "cpu_family": "6",
- "cpu_model": "167",
- "stepping": "1",
+ "cpu_model": "207",
+ "stepping": "2",
  "microcode": "0x1",
  "vcpus": 4,
- "llc_bytes": 528482304,
- "mem_total_bytes": 16868483072,
+ "llc_bytes": 272629760,
+ "mem_total_bytes": 16868507648,
  "hypervisor": true,
  "isa": [
   "amx_bf16",
@@ -29,7 +29,7 @@
   "avx512vl",
   "avx_vnni"
  ],
- "kernel": "6.18.44-fc-v3140",
+ "kernel": "6.18.44-fc-v5705",
  "os": "Ubuntu 24.04.5 LTS",
  "thp": "always [madvise] never",
  "python": "3.13.18"
