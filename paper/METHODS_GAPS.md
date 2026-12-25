@@ -19,5 +19,5 @@ GAPS LIST (what is missing; none of these may be filled by hand)
 
 ## Status after PR #22 alignment
 - Closed from recorded facts: NumPy/psutil versions, Host B RAM and L3 bytes, Qiu and Na citation keys, Host B two-cell wording and D5 note (from PR #22's PROTOCOL entries), validation table for entries with results on file.
-- Still open: macros not emitted by the PR #22 writer (MapeThreshold, Bootstrap, rounds, n_gen, thread counts, validation values, preregistration commit); Host B V3/V4/V14 rows; citation keys for STREAM, llama.cpp, Qwen3; Host A 1.7B Q4_K_M / F16 session and the Q2 pair count; Zenodo DOI; Na et al. summary-read limit statement.
+- Still open: macros not emitted by the PR #22 writer (MapeThreshold, Bootstrap, rounds, n_gen, thread counts, validation values, preregistration commit); Host B V3/V4/V14 rows; STREAM entry has no year or report number (not verified), Qwen3 author list abbreviated, llama.cpp entry not re-opened (network blocked for cs.virginia.edu and arxiv.org in this session); Host A 1.7B Q4_K_M / F16 session and the Q2 pair count; Zenodo DOI; Na et al. summary-read limit statement.
 - Merge order: PR #22 first (it adds the PROTOCOL entries and the numbers.tex writer this section refers to).
