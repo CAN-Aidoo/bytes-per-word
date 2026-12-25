@@ -253,7 +253,7 @@ def run_all(root):
             pf = etaf * k["F1"] / (2 * r["P"])
             pf2 = etaf2 * k["F2"] / (2 * r["P"])
             pb2 = eta_b2 * k["B2"] / r["D"]
-            e = {"y": c["y"], "pred_bytes": pb, "ape_bytes": ape(pb, c["y"]), "ape_flops_F1": ape(pf, c["y"]), "ape_flops_F2": ape(pf2, c["y"]),
+            e = {"y": c["y"], "pred_bytes": pb, "pred_flops_F1": pf, "ape_bytes": ape(pb, c["y"]), "ape_flops_F1": ape(pf, c["y"]), "ape_flops_F2": ape(pf2, c["y"]),
                  "ape_bytes_B2": ape(pb2, c["y"]), "logerr_bytes": abs(math.log(pb / c["y"])), "flags": c["flags"], "imprecise": c["imprecise"],
                  "precision_h_over_mean": c["precision_h_over_mean"]}
             out["cells"][c["cell"]] = e
