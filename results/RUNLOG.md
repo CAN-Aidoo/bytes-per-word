@@ -45,3 +45,10 @@
 - 2026-12-20T03:35:26Z S20261220T033525Z [B] download ggml-org/Qwen3-1.7B-GGUF@daeb8e2d528a/Qwen3-1.7B-Q8_0.gguf (2165039200 bytes)
 - 2026-12-20T03:36:42Z S20261220T033525Z [B] fetched /root/hostB-models/Qwen3-1.7B-Q8_0.gguf (2165039200 bytes, sha256 9860780f3a1fab1f8f909a1b549ea3e62c22d19ab1a492b3a1026b38c5bd3ec3)
 - 2026-12-20T03:36:42Z S20261220T033642Z [B] download development model smollm2-360m-instruct-q8_0.gguf at 593b5a2e04c8
+- 2026-12-24T18:57:08Z S20261224T185708Z [B] session start; LLC 272629760 bytes, multiple 4, T_B 4, budget none h
+- 2026-12-24T18:57:08Z S20261224T185708Z [B] B_Qwen3-0.6B_Q4_K_M_d0: ineligible under rule 1 (W_read 390753856 < 1090519040, recorded:CELLS.csv); not downloaded
+- 2026-12-24T18:57:08Z S20261224T185708Z [B] B_Qwen3-0.6B_Q8_0_d0: ineligible under rule 1 (W_read 633496640 < 1090519040, recorded:CELLS.csv); not downloaded
+- 2026-12-24T18:57:08Z S20261224T185708Z [B] B_Qwen3-0.6B_F16_d0: planned cell NOT run, skipped at the author's request (not run: no download approval (0.6B F16, 1.7B Q4_K_M), disk space (1.7B F16); author 2026-12-20 and 2026-12-24)
+- 2026-12-24T18:57:08Z S20261224T185708Z [B] B_Qwen3-1.7B_Q4_K_M_d0: planned cell NOT run, skipped at the author's request (not run: no download approval (0.6B F16, 1.7B Q4_K_M), disk space (1.7B F16); author 2026-12-20 and 2026-12-24)
+- 2026-12-24T18:57:24Z S20261224T185708Z [B] B_Qwen3-1.7B_F16_d0: planned cell NOT run, skipped at the author's request (not run: no download approval (0.6B F16, 1.7B Q4_K_M), disk space (1.7B F16); author 2026-12-20 and 2026-12-24)
+- 2026-12-24T18:59:48Z S20261224T185708Z [B] cells to run (canonical order): ['B_Qwen3-1.7B_Q8_0_d0', 'B_Qwen3-4B_Q4_K_M_d0', 'B_Qwen3-4B_Q8_0_d0']
