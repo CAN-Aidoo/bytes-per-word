@@ -32,6 +32,16 @@ CAL_CELL = "A_Qwen3-1.7B_Q8_0_d0"
 GRID = [("Qwen3-0.6B", "Q4_K_M"), ("Qwen3-0.6B", "Q8_0"), ("Qwen3-0.6B", "F16"), ("Qwen3-1.7B", "Q4_K_M"),
         ("Qwen3-1.7B", "Q8_0"), ("Qwen3-1.7B", "F16"), ("Qwen3-4B", "Q4_K_M"), ("Qwen3-4B", "Q8_0")]
 PAIRS = [("Q4_K_M", "Q8_0", "C1"), ("Q8_0", "F16", "C2")]  # (lower-bit a, higher-bit b)
+# Design values fixed by PROTOCOL.md (section in the comment); emitted as macros so the paper never types them.
+DESIGN = {
+    "MapeThreshold": (f"{MAPE_LIMIT:g}\\,\\%", "5.2"), "BootstrapResamples": (f"{NBOOT:,}".replace(",", "\\,"), "5.1"),
+    "BootstrapSeed": (str(SEED), "5.1"), "RunOrderSeed": ("20261105", "3.7"), "ConfirmOrderSeed": ("20261106", "3.7"),
+    "ExploratoryOrderSeed": ("20261107", "3.7"), "RoundsPerCell": ("5", "4.6"), "RoundsMax": ("8", "4.6"), "RoundsCalibration": ("10", "4.6"),
+    "GeneratedTokens": ("128", "3.7"), "PromptTokens": ("0", "3.7"), "Depth": ("0", "3.7"), "ThreadsA": ("6", "3.7"), "ThreadsB": ("4", "Deviations 2026-11-09"),
+    "PrecisionTarget": ("2\\,\\%", "4.6"), "SentinelLimit": ("5\\,\\%", "4.6"), "BandFactor": ("1.5", "4.5"), "CompletenessFraction": ("75\\,\\%", "5.7"), "QtwoMinPairs": ("5", "5.3"),
+    "LlcMultiple": (str(MULT_A), "3.5"), "LlcBytesB": (f"{LLC_B}", "Deviations 2026-12-24"), "LlcBytesA": (f"{LLC_A}", "3.1"),
+    "KvBytesPerElement": ("2", "4.2"),
+}
 INTERPRETATIONS = [
     "Block choice for Host A follows 5.7 from the block files (primary unless sentinel-flagged; a re-run with deviation <= 5% replaces it, else the smaller deviation); results/raw/A/state.json 'block' is not used.",
     "Guard (PROTOCOL 8): status is read from results/raw/*/state.json (CELLS.csv has no status column); skipped_by_author and ineligible_rule1 count as decided.",
@@ -374,6 +384,15 @@ def write_numbers(root, res, cells):
     mac("QthreeDropped", "yes" if q3["dropped"] else "no")
     mac("VsevenPass", "yes" if q3["V7"]["pass"] else "no")
     mac("LlamaCommit", "3259ab6e5dd86fad1931962d784702cb53c7877b")
+    for k, (v, src) in DESIGN.items():
+        L.append(f"% PROTOCOL {src}")
+        mac(k, v)
+    gp = os.path.join(root, ".lab", "gates.json")
+    if os.path.exists(gp):
+        g = json.load(open(gp))
+        for gate, name in (("G0", "GzeroCommit"), ("G1", "GoneCommit")):
+            if g.get(gate, {}).get("commit"):
+                mac(name, g[gate]["commit"])
     with open(os.path.join(root, "paper", "numbers.tex"), "w") as f:
         f.write("\n".join(L) + "\n")
 
