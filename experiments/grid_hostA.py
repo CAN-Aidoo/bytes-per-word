@@ -573,8 +573,17 @@ def main(argv=None):
     ap.add_argument("--min-block-hours", type=float, default=0.75, help="do not start a file with less time than this left")
     ap.add_argument("--check-only", action="store_true", help="pre-flight and RAM forecast only, then exit")
     ap.add_argument("--dry-run", action="store_true", help="simulated rounds and files in a temporary folder; nothing scored")
+    ap.add_argument("--only", default="", help="comma-separated cell ids (e.g. A_Qwen3-1.7B_Q4_K_M_d0): run only these cells, "
+                    "in the frozen relative order; nothing else about the session changes")
     a = ap.parse_args(argv)
     order = frozen_order()
+    if a.only:
+        want = [c.strip() for c in a.only.split(",") if c.strip()]
+        known = [cell_id(*x) for x in order]
+        bad = [c for c in want if c not in known]
+        if bad:
+            sys.exit(f"--only: unknown cell id(s) {bad}; evaluation cells are {known}")
+        order = [x for x in order if cell_id(*x) in want]
     if a.dry_run:
         return dry_run(a, order)
     problems, facts = preflight(a)
