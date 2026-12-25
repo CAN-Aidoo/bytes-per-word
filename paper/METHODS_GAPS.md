@@ -1,0 +1,19 @@
+# Methods section gaps (draft)
+
+GAPS LIST (what is missing; none of these may be filled by hand)
+1. paper/numbers.tex is empty. Every number below must be emitted by analysis/analyse.py as a macro:
+   \MapeThreshold (20\%), \Bootstrap (10,000), seeds, llama.cpp commit, rounds per cell (5, extension to 8, calibration 10),
+   n_gen (128), depth, T_A, T_B, precision target (2\%), sentinel limit (5\%), counts (planned, eligible, completed, failed, DNF, skipped) per host.
+2. Host constants B1, B2, F1, F2 per host, eta, eta', eta'2, rho and the drop decision, with CVs: not stated in this draft (they are results-adjacent) ;
+   Table 1 (host constants and drop decision) needs them from numbers.tex.
+3. Validation table V1-V14 with per-host pass/fail and tolerances; the relaxed Host B limits as macros.
+4. Host A facts: OS build, compiler/cmake versions, NumPy and psutil versions (host JSON files exist, not yet in numbers.tex).
+5. Host A grid status: STATE.md says paused with 4/7 cells done (4B Q8_0 DNF; 1.7B Q4_K_M and 1.7B F16 left). If these complete, the eligibility
+   and pair-count paragraphs change. STATE.md also predates the Host B grid (2026-12-25) and says it has not started.
+6. Host B 504 MiB RAM figure and exact L2/L3 values in numbers.tex; the 504 MiB machine's model/stepping from hostB_facts_reference.json.
+7. Preregistration commit and G1 commit hash (bb16169...) as a macro, plus the Zenodo DOI.
+8. Na et al. summary-read limit statement is required by G1 condition 2 (belongs in Related Work/Limitations, not here).
+9. Citations: STREAM, llama.cpp, Qwen3, Qiu et al. (arXiv:2609.14864) need \cite keys from refs.bib; not added here.
+10. Q3 drop wording: the protocol replaced the T-pos-noQ3 reason clause; the paper should use that text verbatim.
+11. The decision between the two Host B machines was made after both constant sets were known; it is disclosed above; the author should confirm the wording.
+- 12. Open: Host A 1.7B Q4_K_M / 1.7B F16 session; PR #22 deviations and numbers.tex writer macros.
