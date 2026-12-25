@@ -1,6 +1,245 @@
 {
- "cells": {},
- "sessions": [],
+ "cells": {
+  "B_Qwen3-0.6B_Q4_K_M_d0": {
+   "status": "ineligible_rule1",
+   "W_read_bytes": 390753856,
+   "source": "recorded:CELLS.csv"
+  },
+  "B_Qwen3-0.6B_Q8_0_d0": {
+   "status": "ineligible_rule1",
+   "W_read_bytes": 633496640,
+   "source": "recorded:CELLS.csv"
+  },
+  "B_Qwen3-0.6B_F16_d0": {
+   "status": "ineligible_rule1",
+   "W_read_bytes": 1192232960,
+   "source": "recorded:CELLS.csv"
+  },
+  "B_Qwen3-1.7B_Q4_K_M_d0": {
+   "status": "ineligible_rule1",
+   "W_read_bytes": 1101458560,
+   "source": "computed"
+  },
+  "B_Qwen3-1.7B_Q8_0_d0": {
+   "status": "ineligible_rule1",
+   "W_read_bytes": 1828477056,
+   "source": "recorded:frozen_constants.json"
+  },
+  "B_Qwen3-1.7B_F16_d0": {
+   "status": "skipped_by_author",
+   "note": "disk space, author 2026-12-20"
+  },
+  "B_Qwen3-4B_Q4_K_M_d0": {
+   "status": "complete",
+   "rounds": [
+    {
+     "index": 0,
+     "value_toks": 8.542063,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 1,
+     "value_toks": 7.932453,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 2,
+     "value_toks": 7.86356,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 3,
+     "value_toks": 7.268318,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 4,
+     "value_toks": 8.900251,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 5,
+     "value_toks": 8.806138,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 6,
+     "value_toks": 7.784642,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 7,
+     "value_toks": 7.38166,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    }
+   ],
+   "target": 8,
+   "looked": true,
+   "sha256": "ab27b9bfa375a178d6cba48f3ad892b94b7739659dcc7aae8058ce0ffed6b328",
+   "tensor_facts": {
+    "file": "Qwen3-4B-Q4_K_M.gguf",
+    "arch": "qwen3",
+    "n_layer": 36,
+    "n_head_kv": 8,
+    "head_dim": 128,
+    "untied_output": false,
+    "d_bar": 64.0,
+    "W_read_bytes": 2491323904,
+    "KV_bytes": 9437184.0,
+    "D_bytes": 2500761088.0,
+    "P_active": 4022272000,
+    "file_bytes": 2497280640,
+    "all_tensor_bytes": 2491323904,
+    "V4_outside_pct": 0.2385288983780373,
+    "V4_pass": true
+   },
+   "repeats": {},
+   "cell_file": "/home/user/bytes-per-word/results/raw/B/B_Qwen3-4B_Q4_K_M_d0/S20261225T135557Z_cell.json"
+  },
+  "B_Qwen3-4B_Q8_0_d0": {
+   "status": "complete",
+   "rounds": [
+    {
+     "index": 0,
+     "value_toks": 10.756928,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 1,
+     "value_toks": 8.113945,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 2,
+     "value_toks": 6.621103,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 3,
+     "value_toks": 6.8037,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 4,
+     "value_toks": 6.177252,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 5,
+     "value_toks": 8.802449,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 6,
+     "value_toks": 7.014387,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    },
+    {
+     "index": 7,
+     "value_toks": 7.110499,
+     "flags": [],
+     "affinity_ok": true,
+     "session": "S20261225T135557Z"
+    }
+   ],
+   "target": 8,
+   "looked": true,
+   "sha256": "865fbdcb8119c5cd5ba557b139d49351aa2c4e33bf93bdd7b08e24b573dd1dd4",
+   "tensor_facts": {
+    "file": "Qwen3-4B-Q8_0.gguf",
+    "arch": "qwen3",
+    "n_layer": 36,
+    "n_head_kv": 8,
+    "head_dim": 128,
+    "untied_output": false,
+    "d_bar": 64.0,
+    "W_read_bytes": 4274448384,
+    "KV_bytes": 9437184.0,
+    "D_bytes": 4283885568.0,
+    "P_active": 4022272000,
+    "file_bytes": 4280405120,
+    "all_tensor_bytes": 4274448384,
+    "V4_outside_pct": 0.13916290241237728,
+    "V4_pass": true
+   },
+   "repeats": {},
+   "cell_file": "/home/user/bytes-per-word/results/raw/B/B_Qwen3-4B_Q8_0_d0/S20261225T135557Z_cell.json"
+  }
+ },
+ "sessions": [
+  {
+   "id": "S20261225T135557Z",
+   "start_utc": "2026-12-25T13:55:57Z",
+   "facts": {
+    "time_utc": "2026-12-25T13:55:57Z",
+    "model_name": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu_family": "6",
+    "cpu_model": "167",
+    "stepping": "1",
+    "microcode": "0x1",
+    "vcpus": 4,
+    "llc_bytes": 528482304,
+    "mem_total_bytes": 16868499456,
+    "hypervisor": true,
+    "isa": [
+     "amx_bf16",
+     "amx_int8",
+     "amx_tile",
+     "avx2",
+     "avx512_bf16",
+     "avx512_bitalg",
+     "avx512_fp16",
+     "avx512_vbmi2",
+     "avx512_vnni",
+     "avx512_vpopcntdq",
+     "avx512bw",
+     "avx512cd",
+     "avx512dq",
+     "avx512f",
+     "avx512ifma",
+     "avx512vbmi",
+     "avx512vl",
+     "avx_vnni"
+    ],
+    "kernel": "6.18.44-fc-v5705",
+    "os": "Ubuntu 24.04.5 LTS",
+    "thp": "always [madvise] never",
+    "python": "3.13.18"
+   },
+   "multiple": 4,
+   "end_utc": "2026-12-25T15:01:08Z"
+  }
+ ],
  "files": {
   "/root/hostB-models/Qwen3-4B-Q4_K_M.gguf": {
    "model": "Qwen3-4B",
@@ -36,6 +275,18 @@
    "sha256": "9860780f3a1fab1f8f909a1b549ea3e62c22d19ab1a492b3a1026b38c5bd3ec3",
    "licence": "Apache-2.0",
    "downloaded_utc": "2026-12-20T03:36:42Z",
+   "host": "B"
+  },
+  "/root/hostB-models/Qwen3-1.7B-Q4_K_M.gguf": {
+   "model": "Qwen3-1.7B",
+   "quant": "Q4_K_M",
+   "repo": "ggml-org/Qwen3-1.7B-GGUF",
+   "revision_commit": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
+   "filename": "Qwen3-1.7B-Q4_K_M.gguf",
+   "bytes": 1282439264,
+   "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+   "licence": "Apache-2.0",
+   "downloaded_utc": "2026-12-25T13:56:43Z",
    "host": "B"
   }
  },

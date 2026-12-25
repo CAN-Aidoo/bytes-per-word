@@ -27,7 +27,10 @@ cd llama.cpp
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=ON -DGGML_BLAS=OFF -DGGML_OPENMP=ON \
   -DGGML_CPU_REPACK=ON -DGGML_CUDA=OFF -DGGML_VULKAN=OFF -DGGML_HIP=OFF -DGGML_SYCL=OFF -DGGML_OPENCL=OFF -DGGML_ZENDNN=OFF \
   -DGGML_BACKEND_DL=OFF
-cmake --build build --config Release -j "$(nproc)"
+# Only the tools the study uses are built (llama-bench, llama-quantize; llama-cli also needs the UI assets). A full build also provisions the llama-server web UI
+# from a Hugging Face bucket, which failed on 2026-12-24 (the pinned "b1" asset tag cannot be downloaded and the "latest" fallback lacks
+# the files this commit requires); the UI is not part of any benchmark binary and the configure command above is unchanged.
+cmake --build build --config Release -j "$(nproc)" --target llama-bench llama-quantize
 cd "$WORK"
 echo "V14 OpenMP in cache: $(grep -E '^GGML_OPENMP(_ENABLED)?:' llama.cpp/build/CMakeCache.txt | tr '\n' ' ')"
 echo "V2 devices:"; ./llama.cpp/build/bin/llama-bench --list-devices 2>&1 | head -5 || true

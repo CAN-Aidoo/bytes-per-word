@@ -1,0 +1,42 @@
+{
+ "cell": "B_Qwen3-4B_Q4_K_M_d0",
+ "host": "B",
+ "session": "S20261225T135557Z",
+ "file": "Qwen3-4B-Q4_K_M.gguf",
+ "tensor_facts": {
+  "file": "Qwen3-4B-Q4_K_M.gguf",
+  "arch": "qwen3",
+  "n_layer": 36,
+  "n_head_kv": 8,
+  "head_dim": 128,
+  "untied_output": false,
+  "d_bar": 64.0,
+  "W_read_bytes": 2491323904,
+  "KV_bytes": 9437184.0,
+  "D_bytes": 2500761088.0,
+  "P_active": 4022272000,
+  "file_bytes": 2497280640,
+  "all_tensor_bytes": 2491323904,
+  "V4_outside_pct": 0.2385288983780373,
+  "V4_pass": true
+ },
+ "values": [
+  8.542063,
+  7.932453,
+  7.86356,
+  7.268318,
+  8.900251,
+  8.806138,
+  7.784642,
+  7.38166
+ ],
+ "mean_toks": 8.059885625,
+ "precision_h_over_mean": 0.06457154133107029,
+ "precision_met": false,
+ "imprecise": true,
+ "rounds_flagged_after_repeat": [],
+ "excluded_round_indices": [],
+ "n_rounds": 8,
+ "V11_pass": true,
+ "status": "complete"
+}

@@ -45,3 +45,17 @@
 - 2026-12-20T03:35:26Z S20261220T033525Z [B] download ggml-org/Qwen3-1.7B-GGUF@daeb8e2d528a/Qwen3-1.7B-Q8_0.gguf (2165039200 bytes)
 - 2026-12-20T03:36:42Z S20261220T033525Z [B] fetched /root/hostB-models/Qwen3-1.7B-Q8_0.gguf (2165039200 bytes, sha256 9860780f3a1fab1f8f909a1b549ea3e62c22d19ab1a492b3a1026b38c5bd3ec3)
 - 2026-12-20T03:36:42Z S20261220T033642Z [B] download development model smollm2-360m-instruct-q8_0.gguf at 593b5a2e04c8
+- 2026-12-25T13:55:57Z S20261225T135557Z [B] session start; LLC 528482304 bytes, multiple 4, T_B 4, budget none h
+- 2026-12-25T13:55:57Z S20261225T135557Z [B] B_Qwen3-0.6B_Q4_K_M_d0: ineligible under rule 1 (W_read 390753856 < 2113929216, recorded:CELLS.csv); not downloaded
+- 2026-12-25T13:55:57Z S20261225T135557Z [B] B_Qwen3-0.6B_Q8_0_d0: ineligible under rule 1 (W_read 633496640 < 2113929216, recorded:CELLS.csv); not downloaded
+- 2026-12-25T13:55:57Z S20261225T135557Z [B] B_Qwen3-0.6B_F16_d0: ineligible under rule 1 (W_read 1192232960 < 2113929216, recorded:CELLS.csv); not downloaded
+- 2026-12-25T13:55:57Z S20261225T135557Z [B] download ggml-org/Qwen3-1.7B-GGUF@daeb8e2d528a/Qwen3-1.7B-Q4_K_M.gguf (1282439264 bytes)
+- 2026-12-25T13:56:52Z S20261225T135557Z [B] B_Qwen3-1.7B_Q4_K_M_d0: ineligible under rule 1 (W_read 1101458560 < 2113929216)
+- 2026-12-25T13:56:52Z S20261225T135557Z [B] B_Qwen3-1.7B_Q8_0_d0: ineligible under rule 1 (W_read 1828477056 < 2113929216, recorded:frozen_constants.json); not downloaded
+- 2026-12-25T13:56:52Z S20261225T135557Z [B] B_Qwen3-1.7B_F16_d0: planned cell NOT run, skipped at the author's request (disk space, author 2026-12-20)
+- 2026-12-25T13:59:21Z S20261225T135557Z [B] cells to run (canonical order): ['B_Qwen3-4B_Q4_K_M_d0', 'B_Qwen3-4B_Q8_0_d0']
+- 2026-12-25T14:37:31Z S20261225T135557Z [B] B_Qwen3-4B_Q4_K_M_d0: precision h/mean = 0.09728160671933114 > 2%: 3 more rounds (one look, max 8)
+- 2026-12-25T14:37:31Z S20261225T135557Z [B] B_Qwen3-4B_Q8_0_d0: precision h/mean = 0.2997520594325762 > 2%: 3 more rounds (one look, max 8)
+- 2026-12-25T15:01:08Z S20261225T135557Z [B] B_Qwen3-4B_Q4_K_M_d0: complete, 8 rounds, mean 8.0599, h/mean 0.06457154133107029, flagged after repeat []
+- 2026-12-25T15:01:08Z S20261225T135557Z [B] B_Qwen3-4B_Q8_0_d0: complete, 8 rounds, mean 7.6750, h/mean 0.16380687859840815, flagged after repeat []
+- 2026-12-25T15:01:08Z S20261225T135557Z [B] session end; cells still running (unfinished): []

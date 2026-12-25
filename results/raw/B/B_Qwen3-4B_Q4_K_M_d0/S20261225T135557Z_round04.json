@@ -1,0 +1,61 @@
+{
+ "cell": "B_Qwen3-4B_Q4_K_M_d0",
+ "round": {
+  "failed": false,
+  "value_toks": 8.900251,
+  "samples": [
+   10.6394,
+   10.2668,
+   7.67945,
+   8.3399,
+   7.57566
+  ],
+  "pre": {
+   "load1": 0.27,
+   "avail_gib": 15.19,
+   "mhz": [
+    2300.0,
+    2300.0,
+    2300.0,
+    2300.0
+   ],
+   "temps_c": null,
+   "pswpin": 0,
+   "steal": 146,
+   "total": 1099016
+  },
+  "post": {
+   "load1": 3.02,
+   "avail_gib": 15.17,
+   "mhz": [
+    2300.0,
+    2300.0,
+    2300.0,
+    2300.0
+   ],
+   "temps_c": null,
+   "pswpin": 0,
+   "steal": 152,
+   "total": 1129874
+  },
+  "monitor": {
+   "min_avail_gib": 12.42,
+   "peak_rss_bytes": 2965323776,
+   "affinity_ok": true
+  },
+  "start_flagged_not_quiet": false,
+  "round_flags": [],
+  "pswpin_delta": 0,
+  "steal_pct": 0.019,
+  "returncode": 0,
+  "backends": "CPU",
+  "build_commit": "3259ab6",
+  "cpu_mask": "0xf",
+  "cpu_strict": true,
+  "n_threads": 4,
+  "duration_s": 77.2,
+  "time_utc": "2026-12-25T14:37:31Z",
+  "attempt": 1,
+  "round_index": 4
+ }
+}
