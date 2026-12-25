@@ -779,7 +779,7 @@ def dry_run(a):
     for k in (1, 2):  # pass 2 resumes: finished cells are skipped, the DNF cell is retried with enough memory
         mem = (lambda: int(4.4 * 2**30)) if k == 1 else (lambda: 20 * 2**30)  # pass 1: not enough memory for the 4B Q8_0 file
         run = Run(a, fake_round, FakeHF(), facts, mem_fn=mem, facts_fn=fake_facts)
-        results.append(run.grid(8, np.random.default_rng))
+        results.append(run.grid(a.multiple or 8, np.random.default_rng))
         time.sleep(1.1)  # a new session id
     st = json.load(open(os.path.join(a.results_dir, "raw", HOST, "state.json")))
     print("\nstatus per cell:", {k.replace("B_", "").replace("_d0", ""): v["status"] for k, v in st["cells"].items()})

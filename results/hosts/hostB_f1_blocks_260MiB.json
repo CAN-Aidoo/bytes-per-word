@@ -1,0 +1,347 @@
+{
+ "frozen": false,
+ "threads": 4,
+ "mask_cpus": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "runs_n": 15,
+ "blocks": [
+  {
+   "started_utc": "2026-12-24T14:44:30Z",
+   "process_values": [
+    245.0145461593824,
+    364.88900756476244,
+    288.9237203848709,
+    249.5467592844718,
+    445.3427121893411
+   ],
+   "median": 288.9237203848709
+  },
+  {
+   "started_utc": "2026-12-24T14:54:47Z",
+   "process_values": [
+    362.80652048018226,
+    320.58434918007026,
+    418.7279368609924,
+    368.1822321762254,
+    429.77245683472546
+   ],
+   "median": 368.1822321762254
+  },
+  {
+   "started_utc": "2026-12-24T15:05:00Z",
+   "process_values": [
+    475.21053681954925,
+    476.96852279140717,
+    340.93494005641446,
+    463.4922603271336,
+    421.4089360458859
+   ],
+   "median": 463.4922603271336
+  }
+ ],
+ "gap_min": 10.0,
+ "F1_B_gflops": 368.1822321762254,
+ "process_values": [
+  245.0145461593824,
+  364.88900756476244,
+  288.9237203848709,
+  249.5467592844718,
+  445.3427121893411,
+  362.80652048018226,
+  320.58434918007026,
+  418.7279368609924,
+  368.1822321762254,
+  429.77245683472546,
+  475.21053681954925,
+  476.96852279140717,
+  340.93494005641446,
+  463.4922603271336,
+  421.4089360458859
+ ],
+ "cv_pct": 19.861541322050346,
+ "V9_limit_pct": 20.0,
+ "V9_F1_pass": true,
+ "numpy": "2.5.4",
+ "V12_openblas_named": true,
+ "V11_pass": true,
+ "all_returncode_0": true,
+ "steal_pct_of_cpu_time": 0.01450381833161772,
+ "show_config": "{\n  \"Compilers\": {\n    \"c\": {\n      \"name\": \"gcc\",\n      \"linker\": \"ld.bfd\",\n      \"version\": \"14.2.1\",\n      \"commands\": \"cc\"\n    },\n    \"cython\": {\n      \"name\": \"cython\",\n      \"linker\": \"cython\",\n      \"version\": \"3.3.0\",\n      \"commands\": \"cython\"\n    },\n    \"c++\": {\n      \"name\": \"gcc\",\n      \"linker\": \"ld.bfd\",\n      \"version\": \"14.2.1\",\n      \"commands\": \"c++\"\n    }\n  },\n  \"Machine Information\": {\n    \"host\": {\n      \"cpu\": \"x86_64\",\n      \"family\": \"x86_64\",\n      \"endian\": \"little\",\n      \"system\": \"linux\"\n    },\n    \"build\": {\n      \"cpu\": \"x86_64\",\n      \"family\": \"x86_64\",\n      \"endian\": \"little\",\n      \"system\": \"linux\"\n    }\n  },\n  \"Build Dependencies\": {\n    \"blas\": {\n      \"name\": \"scipy-openblas\",\n      \"found\": true,\n      \"version\": \"0.3.34.106.0\",\n      \"detection method\": \"pkgconfig\",\n      \"include directory\": \"/opt/_internal/cpython-3.13.14/lib/python3.13/site-packages/scipy_openblas64/include\",\n      \"lib directory\": \"/opt/_internal/cpython-3.13.14/lib/python3.13/site-packages/scipy_openblas64/lib\",\n      \"openblas configuration\": \"OpenBLAS 0.3.34.106.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64\",\n      \"pc file directory\": \"/project/.openblas\"\n    },\n    \"lapack\": {\n      \"name\": \"scipy-openblas\",\n      \"found\": true,\n      \"version\": \"0.3.34.106.0\",\n      \"detection method\": \"pkgconfig\",\n      \"include directory\": \"/opt/_internal/cpython-3.13.14/lib/python3.13/site-packages/scipy_openblas64/include\",\n      \"lib directory\": \"/opt/_internal/cpython-3.13.14/lib/python3.13/site-packages/scipy_openblas64/lib\",\n      \"openblas configuration\": \"OpenBLAS 0.3.34.106.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64\",\n      \"pc file directory\": \"/project/.openblas\"\n    }\n  },\n  \"Python Information\": {\n    \"path\": \"/tmp/build-env-au6kdu2e/bin/python\",\n    \"version\": \"3.13\"\n  },\n  \"SIMD Extensions\": {\n    \"baseline\": [\n      \"X86_V2\"\n    ],\n    \"found\": [\n      \"X86_V3\",\n      \"X86_V4\",\n      \"AVX512_ICL\",\n      \"AVX512_SPR\"\n    ]\n  }\n}\n",
+ "runs": [
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 245.0145461593824,
+   "gflops_all": [
+    245.78800309270284,
+    242.52296306562994,
+    242.5538215338704,
+    246.45203507392435,
+    245.0145461593824
+   ],
+   "min_time_s": 0.5576701909999429,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 364.88900756476244,
+   "gflops_all": [
+    399.07087866073886,
+    366.7697497619388,
+    364.88900756476244,
+    357.5175270164802,
+    359.92486215904285
+   ],
+   "min_time_s": 0.3443973509999978,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 288.9237203848709,
+   "gflops_all": [
+    316.5795020393044,
+    290.60011292096846,
+    288.9237203848709,
+    287.7225463325473,
+    261.0184495412676
+   ],
+   "min_time_s": 0.4341372470000806,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 249.5467592844718,
+   "gflops_all": [
+    251.6831931043582,
+    247.76229987073515,
+    249.5467592844718,
+    231.08605617616712,
+    250.35266582247883
+   ],
+   "min_time_s": 0.5460791870000321,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 445.3427121893411,
+   "gflops_all": [
+    457.221066219178,
+    441.8405051137163,
+    432.4014566501589,
+    445.3427121893411,
+    447.3975647480934
+   ],
+   "min_time_s": 0.30059628399999383,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 362.80652048018226,
+   "gflops_all": [
+    470.0861460013437,
+    422.2358329077211,
+    352.83339949258857,
+    357.7146532833488,
+    362.80652048018226
+   ],
+   "min_time_s": 0.29236971699992864,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 320.58434918007026,
+   "gflops_all": [
+    320.90873647948405,
+    320.58434918007026,
+    328.3988359681475,
+    313.38333341688224,
+    306.94324227395236
+   ],
+   "min_time_s": 0.41851230400015993,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 418.7279368609924,
+   "gflops_all": [
+    317.224609636118,
+    398.78679993448486,
+    444.92644645867387,
+    418.7279368609924,
+    464.66459189071355
+   ],
+   "min_time_s": 0.2957809909999014,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 368.1822321762254,
+   "gflops_all": [
+    371.32661952002354,
+    368.66558047371876,
+    361.545314714103,
+    354.24585100814147,
+    368.1822321762254
+   ],
+   "min_time_s": 0.3701295470000332,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 429.77245683472546,
+   "gflops_all": [
+    465.3410001643832,
+    429.77245683472546,
+    456.0558155514821,
+    272.38298664990583,
+    363.01019130614463
+   ],
+   "min_time_s": 0.29535105100012515,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 475.21053681954925,
+   "gflops_all": [
+    467.6033898298268,
+    476.21566667595073,
+    466.43353095059257,
+    475.21053681954925,
+    485.0886395840723
+   ],
+   "min_time_s": 0.2833275039997716,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 476.96852279140717,
+   "gflops_all": [
+    476.96852279140717,
+    481.72337946595894,
+    473.61402393368434,
+    448.43327211338845,
+    477.83693930861614
+   ],
+   "min_time_s": 0.2853067949999968,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 340.93494005641446,
+   "gflops_all": [
+    474.37653602515144,
+    486.0249624943646,
+    340.93494005641446,
+    285.75419451175674,
+    290.5507041169799
+   ],
+   "min_time_s": 0.28278167600001325,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 463.4922603271336,
+   "gflops_all": [
+    422.61728747457795,
+    463.4922603271336,
+    457.08183396523253,
+    475.63343762039,
+    471.51276984953824
+   ],
+   "min_time_s": 0.2889598219999243,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  },
+  {
+   "n": 4096,
+   "numpy": "2.5.4",
+   "dtype": "float32",
+   "gflops_median": 421.4089360458859,
+   "gflops_all": [
+    421.4089360458859,
+    451.0955925574782,
+    451.57576754186846,
+    352.2457287372724,
+    291.9758311765342
+   ],
+   "min_time_s": 0.30435413800023525,
+   "openblas_in_config": true,
+   "checksum": 2029.8591918945312,
+   "affinity_ok": true,
+   "returncode": 0
+  }
+ ],
+ "definition": "F1_B = median of all process values (GFLOP/s); each process = 1 warm-up + 5 timed 4096^3 float32 NumPy matmuls (FLOPs = 2 n^3); T_B = 4, mask_B = CPUs 0-3 via experiments/launch.py"
+}

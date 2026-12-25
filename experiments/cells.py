@@ -10,7 +10,7 @@ the file, not of the host, so it applies to both hosts. A GGUF file in --gguf-di
 
 For each of the 8 grid files (3 sizes x 3 quants minus Qwen3-4B F16, rule 3) and each host it computes W_read, KV, D, P_active
 with analysis/bytes_per_token.py (PROTOCOL 4.2), then applies
-  rule 1  W_read >= multiple x LLC_h   (Host A: 4 x 8 MiB = 32 MiB; Host B: 8 x 260 MiB = 2080 MiB, 2026-11-09 Deviations entry)
+  rule 1  W_read >= multiple x LLC_h   (Host A: 4 x 8 MiB = 32 MiB; Host B: 4 x 504 MiB = 2016 MiB, V5 on 2026-12-20 (1.98%); the 260 MiB machine of 2026-12-24 is not the Host B of record)
   rule 3  Qwen3-4B F16 is excluded a priori
 and reports rule 2 (RAM fit: available >= file + KV + 1.0 GiB) only as the number of bytes needed, because rule 2 is decided at
 block start from psutil's available memory and a cell that fails it is recorded DNF at run time, not here.
@@ -40,8 +40,8 @@ if "GGUF_PY" not in os.environ:
 
 MIB = 2**20
 MARGIN_BYTES = 2**30  # rule 2 margin, 1.0 GiB
-# Host constants. Host B multiple is 8 after the 2026-11-09 V5 entry (B1 at 4 x LLC exceeded 8 x LLC by 5.04%).
-HOSTS = {"A": {"llc_bytes": 8 * MIB, "multiple": 4}, "B": {"llc_bytes": 260 * MIB, "multiple": 8}}
+# Host constants. Host B is the 504 MiB machine (PROTOCOL Deviations 2026-12-20 and 2026-12-25) with multiple 4 (V5 1.98% <= 5%).
+HOSTS = {"A": {"llc_bytes": 8 * MIB, "multiple": 4}, "B": {"llc_bytes": 504 * MIB, "multiple": 4}}
 GRID = [("Qwen3-0.6B", "Q4_K_M"), ("Qwen3-0.6B", "Q8_0"), ("Qwen3-0.6B", "F16"),
         ("Qwen3-1.7B", "Q4_K_M"), ("Qwen3-1.7B", "Q8_0"), ("Qwen3-1.7B", "F16"),
         ("Qwen3-4B", "Q4_K_M"), ("Qwen3-4B", "Q8_0")]  # 4B F16 excluded a priori (rule 3), not listed

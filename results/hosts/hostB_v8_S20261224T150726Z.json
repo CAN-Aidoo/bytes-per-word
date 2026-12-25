@@ -1,0 +1,342 @@
+{
+ "model": "smollm2-360m-instruct-q8_0.gguf",
+ "host": "B",
+ "session": "S20261224T150726Z",
+ "rounds": [
+  {
+   "failed": false,
+   "value_toks": 58.970423,
+   "samples": [
+    56.6255,
+    58.0884,
+    55.4525,
+    60.5856,
+    64.1002
+   ],
+   "pre": {
+    "load1": 0.29,
+    "avail_gib": 15.3,
+    "mhz": [
+     2100.0,
+     2100.0,
+     2100.0,
+     2100.0
+    ],
+    "temps_c": null,
+    "pswpin": 0,
+    "steal": 304,
+    "total": 1092070
+   },
+   "post": {
+    "load1": 0.95,
+    "avail_gib": 15.3,
+    "mhz": [
+     2100.0,
+     2100.0,
+     2100.0,
+     2100.0
+    ],
+    "temps_c": null,
+    "pswpin": 0,
+    "steal": 315,
+    "total": 1100455
+   },
+   "monitor": {
+    "min_avail_gib": 14.83,
+    "peak_rss_bytes": 523288576,
+    "affinity_ok": true
+   },
+   "start_flagged_not_quiet": false,
+   "round_flags": [],
+   "pswpin_delta": 0,
+   "steal_pct": 0.131,
+   "returncode": 0,
+   "backends": "CPU",
+   "build_commit": "3259ab6",
+   "cpu_mask": "0xf",
+   "cpu_strict": true,
+   "n_threads": 4,
+   "duration_s": 20.9,
+   "time_utc": "2026-12-24T15:09:07Z",
+   "attempt": 1
+  },
+  {
+   "failed": false,
+   "value_toks": 70.060584,
+   "samples": [
+    70.0029,
+    68.6669,
+    69.3233,
+    69.7797,
+    72.5302
+   ],
+   "pre": {
+    "load1": 0.29,
+    "avail_gib": 15.31,
+    "mhz": [
+     2100.0,
+     2100.0,
+     2100.0,
+     2100.0
+    ],
+    "temps_c": null,
+    "pswpin": 0,
+    "steal": 317,
+    "total": 1128449
+   },
+   "post": {
+    "load1": 0.64,
+    "avail_gib": 15.31,
+    "mhz": [
+     2100.0,
+     2100.0,
+     2100.0,
+     2100.0
+    ],
+    "temps_c": null,
+    "pswpin": 0,
+    "steal": 324,
+    "total": 1132262
+   },
+   "monitor": {
+    "min_avail_gib": 14.83,
+    "peak_rss_bytes": 523182080,
+    "affinity_ok": true
+   },
+   "start_flagged_not_quiet": false,
+   "round_flags": [],
+   "pswpin_delta": 0,
+   "steal_pct": 0.184,
+   "returncode": 0,
+   "backends": "CPU",
+   "build_commit": "3259ab6",
+   "cpu_mask": "0xf",
+   "cpu_strict": true,
+   "n_threads": 4,
+   "duration_s": 9.5,
+   "time_utc": "2026-12-24T15:10:26Z",
+   "attempt": 1
+  },
+  {
+   "failed": false,
+   "value_toks": 64.504783,
+   "samples": [
+    59.2412,
+    62.5837,
+    67.0679,
+    68.7686,
+    64.8624
+   ],
+   "pre": {
+    "load1": 0.28,
+    "avail_gib": 15.31,
+    "mhz": [
+     2100.0,
+     2100.0,
+     2100.0,
+     2100.0
+    ],
+    "temps_c": null,
+    "pswpin": 0,
+    "steal": 325,
+    "total": 1152258
+   },
+   "post": {
+    "load1": 0.85,
+    "avail_gib": 15.31,
+    "mhz": [
+     2100.0,
+     2100.0,
+     2100.0,
+     2100.0
+    ],
+    "temps_c": null,
+    "pswpin": 0,
+    "steal": 343,
+    "total": 1156413
+   },
+   "monitor": {
+    "min_avail_gib": 14.83,
+    "peak_rss_bytes": 523239424,
+    "affinity_ok": true
+   },
+   "start_flagged_not_quiet": false,
+   "round_flags": [],
+   "pswpin_delta": 0,
+   "steal_pct": 0.433,
+   "returncode": 0,
+   "backends": "CPU",
+   "build_commit": "3259ab6",
+   "cpu_mask": "0xf",
+   "cpu_strict": true,
+   "n_threads": 4,
+   "duration_s": 10.4,
+   "time_utc": "2026-12-24T15:11:26Z",
+   "attempt": 1
+  },
+  {
+   "failed": false,
+   "value_toks": 63.403843,
+   "samples": [
+    52.4738,
+    66.7742,
+    66.7403,
+    65.2473,
+    65.7836
+   ],
+   "pre": {
+    "load1": 0.29,
+    "avail_gib": 15.3,
+    "mhz": [
+     2100.0,
+     2100.0,
+     2100.0,
+     2100.0
+    ],
+    "temps_c": null,
+    "pswpin": 0,
+    "steal": 345,
+    "total": 1182418
+   },
+   "post": {
+    "load1": 1.11,
+    "avail_gib": 15.3,
+    "mhz": [
+     2100.0,
+     2100.0,
+     2100.0,
+     2100.0
+    ],
+    "temps_c": null,
+    "pswpin": 0,
+    "steal": 351,
+    "total": 1186666
+   },
+   "monitor": {
+    "min_avail_gib": 14.83,
+    "peak_rss_bytes": 523243520,
+    "affinity_ok": true
+   },
+   "start_flagged_not_quiet": false,
+   "round_flags": [],
+   "pswpin_delta": 0,
+   "steal_pct": 0.141,
+   "returncode": 0,
+   "backends": "CPU",
+   "build_commit": "3259ab6",
+   "cpu_mask": "0xf",
+   "cpu_strict": true,
+   "n_threads": 4,
+   "duration_s": 10.6,
+   "time_utc": "2026-12-24T15:12:42Z",
+   "attempt": 1
+  },
+  {
+   "failed": false,
+   "value_toks": 61.333414,
+   "samples": [
+    62.8145,
+    62.7906,
+    60.4064,
+    59.2369,
+    61.4186
+   ],
+   "pre": {
+    "load1": 0.29,
+    "avail_gib": 15.3,
+    "mhz": [
+     2100.0,
+     2100.0,
+     2100.0,
+     2100.0
+    ],
+    "temps_c": null,
+    "pswpin": 0,
+    "steal": 354,
+    "total": 1220661
+   },
+   "post": {
+    "load1": 0.86,
+    "avail_gib": 15.3,
+    "mhz": [
+     2100.0,
+     2100.0,
+     2100.0,
+     2100.0
+    ],
+    "temps_c": null,
+    "pswpin": 0,
+    "steal": 362,
+    "total": 1224993
+   },
+   "monitor": {
+    "min_avail_gib": 14.83,
+    "peak_rss_bytes": 523251712,
+    "affinity_ok": true
+   },
+   "start_flagged_not_quiet": false,
+   "round_flags": [],
+   "pswpin_delta": 0,
+   "steal_pct": 0.185,
+   "returncode": 0,
+   "backends": "CPU",
+   "build_commit": "3259ab6",
+   "cpu_mask": "0xf",
+   "cpu_strict": true,
+   "n_threads": 4,
+   "duration_s": 10.8,
+   "time_utc": "2026-12-24T15:14:18Z",
+   "attempt": 1
+  }
+ ],
+ "values": [
+  58.970423,
+  70.060584,
+  64.504783,
+  63.403843,
+  61.333414
+ ],
+ "mean_toks": 63.6546094,
+ "between_round_cv_pct": 5.842338229541749,
+ "V8_limit_pct": 8.0,
+ "V8_pass": true,
+ "V11_pass": true,
+ "n_flagged": 0,
+ "facts": {
+  "time_utc": "2026-12-24T15:07:26Z",
+  "model_name": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cpu_family": "6",
+  "cpu_model": "207",
+  "stepping": "2",
+  "microcode": "0x1",
+  "vcpus": 4,
+  "llc_bytes": 272629760,
+  "mem_total_bytes": 16868507648,
+  "hypervisor": true,
+  "isa": [
+   "amx_bf16",
+   "amx_int8",
+   "amx_tile",
+   "avx2",
+   "avx512_bf16",
+   "avx512_bitalg",
+   "avx512_fp16",
+   "avx512_vbmi2",
+   "avx512_vnni",
+   "avx512_vpopcntdq",
+   "avx512bw",
+   "avx512cd",
+   "avx512dq",
+   "avx512f",
+   "avx512ifma",
+   "avx512vbmi",
+   "avx512vl",
+   "avx_vnni"
+  ],
+  "kernel": "6.18.44-fc-v5705",
+  "os": "Ubuntu 24.04.5 LTS",
+  "thp": "always [madvise] never",
+  "python": "3.13.18"
+ },
+ "definition": "V8: 5 rounds, each a fresh llama-bench (warm-up + 5 reps of tg128), development model, T_B = 4, CPUs 0-3; between-round CV limit 8% (PROTOCOL Deviations 2026-12-24)"
+}
