@@ -6,9 +6,16 @@ Stage implemented so far:  freeze   (PROTOCOL 4.3)
   eta'2 = tok/s_cal * 2 * P_active_cal / F2_A,   F2_A = 2 * P_active_cal * pp512_A
 Computed once from the Host A calibration cell (Qwen3-1.7B Q8_0, depth 0, T_A = 6) and written to results/frozen_constants.json.
 Refitting is forbidden: the script refuses to overwrite an existing frozen_constants.json unless --force is given.
-Other stages (cells, MAPE, ratios, figures) are not implemented yet.
+Stages:
+  freeze   one-shot Host A constants (4.3); refuses to overwrite
+  hostB    one-shot Host B constants (PROTOCOL Deviations 2026-12-24, 504 MiB machine); refuses to overwrite
+  all      guard (PROTOCOL 8), cell scoring (5.7), Q1 (5.2), Q2 (5.3), Q3 descriptive + V7 (5.4, 4.5), numbers.tex (9)
 
   python analysis/analyse.py freeze --model <Qwen3-1.7B-Q8_0.gguf>
+  python analysis/analyse.py hostB
+  python analysis/analyse.py all            # default; never runs freeze, hostB or confirm
+  python analysis/analyse.py confirm        # Appendix H cells; refuses unless G2 is approved in .lab/gates.json
+Set BPW_ROOT to run against another tree (used for synthetic tests outside the repository).
 """
 import argparse
 import json
@@ -16,9 +23,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.environ.get("BPW_ROOT") or os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import bytes_per_token  # noqa: E402
 
 
 def _load(name):
@@ -31,6 +37,7 @@ def freeze(model, force=False):
     if os.path.exists(out_path) and not force:
         sys.exit(f"{out_path} exists; constants are frozen (refitting is forbidden). Use --force only with the author's approval.")
     bw, f1, f2, cal = _load("hostA_bw.json"), _load("hostA_f1.json"), _load("hostA_f2.json"), _load("hostA_cal.json")
+    import bytes_per_token
     dp = bytes_per_token.compute(model, depth=0, n_gen=128)
     tok_cal = cal["tok_s_cal"]
     b1 = bw["B1_A_gbps"] * 1e9
@@ -60,11 +67,22 @@ def freeze(model, force=False):
 
 
 if __name__ == "__main__":
+    import stages
     ap = argparse.ArgumentParser()
-    sub = ap.add_subparsers(dest="stage", required=True)
+    sub = ap.add_subparsers(dest="stage")
     p = sub.add_parser("freeze")
     p.add_argument("--model", required=True)
     p.add_argument("--force", action="store_true")
+    sub.add_parser("hostB")
+    sub.add_parser("all")
+    sub.add_parser("confirm")
     a = ap.parse_args()
-    r = freeze(a.model, a.force)
-    print(json.dumps({k: r[k] for k in ("eta", "eta_prime", "eta_prime2")}, indent=1))
+    if a.stage == "freeze":
+        r = freeze(a.model, a.force)
+        print(json.dumps({k: r[k] for k in ("eta", "eta_prime", "eta_prime2")}, indent=1))
+    elif a.stage == "hostB":
+        stages.freeze_hostB(ROOT)
+    elif a.stage == "confirm":
+        stages.confirm(ROOT)
+    else:
+        stages.run_all(ROOT)
