@@ -16,4 +16,8 @@ GAPS LIST (what is missing; none of these may be filled by hand)
 9. Citations: STREAM, llama.cpp, Qwen3, Qiu et al. (arXiv:2609.14864) need \cite keys from refs.bib; not added here.
 10. Q3 drop wording: the protocol replaced the T-pos-noQ3 reason clause; the paper should use that text verbatim.
 11. The decision between the two Host B machines was made after both constant sets were known; it is disclosed above; the author should confirm the wording.
-- 12. Open: Host A 1.7B Q4_K_M / 1.7B F16 session; PR #22 deviations and numbers.tex writer macros.
+
+## Status after PR #22 alignment
+- Closed from recorded facts: NumPy/psutil versions, Host B RAM and L3 bytes, Qiu and Na citation keys, Host B two-cell wording and D5 note (from PR #22's PROTOCOL entries), validation table for entries with results on file.
+- Still open: macros not emitted by the PR #22 writer (MapeThreshold, Bootstrap, rounds, n_gen, thread counts, validation values, preregistration commit); Host B V3/V4/V14 rows; citation keys for STREAM, llama.cpp, Qwen3; Host A 1.7B Q4_K_M / F16 session and the Q2 pair count; Zenodo DOI; Na et al. summary-read limit statement.
+- Merge order: PR #22 first (it adds the PROTOCOL entries and the numbers.tex writer this section refers to).
