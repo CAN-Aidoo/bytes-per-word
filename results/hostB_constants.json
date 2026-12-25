@@ -1,0 +1,22 @@
+{
+ "machine": "504 MiB L3 machine (PROTOCOL Deviations 2026-12-24, 2026-12-25)",
+ "B1_B_Bps": 45599400000.0,
+ "B2_B_Bps": 44686900000.0,
+ "F1_B_flops": 468326622822.3638,
+ "F2_B_flops": 916849221253.9883,
+ "F1_B_set_medians_flops": [
+  472815941463.103,
+  463837304181.62463
+ ],
+ "F1_B_quartiles_flops": [
+  429386007563.1259,
+  560726171448.9805
+ ],
+ "source": [
+  "hostB_bw_T4_504MiB.json",
+  "hostB_f1_blocks_504MiB.json",
+  "hostB_f1_blocks_504MiB_repeat1.json",
+  "hostB_f2_S20261220T033923Z.json"
+ ],
+ "notes": "B1_B median of 15 runs (4 x LLC array); F1_B median of the 30 process values of two complete sets; frozen once."
+}
