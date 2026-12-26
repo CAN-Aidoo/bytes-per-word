@@ -18,6 +18,8 @@ jobs:
         run: |
           grep -n "undefined\|Citation .* undefined\|Reference .* undefined" main.log || true
           pdftotext main.pdf main.txt
+          grep -n "Warning\|Overfull" main.log | head -40 || true
+          echo "----- PDF TEXT -----"; cat main.txt
           if grep -n "missing\]\|\[GAP" main.txt; then echo "::warning::missing macros or GAP markers in the PDF"; fi
       - uses: actions/upload-artifact@v4
         with:
