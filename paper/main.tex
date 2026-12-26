@@ -37,7 +37,7 @@ We report a pre-registered test of this kind. The protocol was frozen on 2026-11
 \begin{itemize}
 \item \textbf{C1 (Q1).} A pre-registered, out-of-sample test of whether a bytes-per-token predictor with one frozen constant predicts decode speed within the pre-registered error threshold on each host, using bandwidth measured with a STREAM-type benchmark rather than a vendor peak.
 \item \textbf{C2 (Q2).} A direct comparison with an explicit FLOPs predictor on the same cells, as a paired test across quantisation levels of the same model on the same host.
-\item \textbf{C3 (Q3, Q4).} A descriptive account of where the bytes predictor fails (per-format efficiency, thread scaling, long context, cache-resident models), and of what the design could not test; the cross-machine test was dropped by the pre-registered rule (Section~\ref{sec:q3drop}).
+\item \textbf{C3 (Q3, Q4).} A statement of what could not be tested: the cross-machine test was dropped by the pre-registered rule (Section~\ref{sec:q3drop}), and the exploratory failure analysis is limited to a per-format efficiency comparison on the cells that were run. Thread-scaling, long-context (depth 1024) and cache-regime runs were planned as exploratory but were not made, and no claim is made about them.
 \item \textbf{C4.} A complete record of every deviation from the protocol, with dates and with the information available at the time, and a reproducible pipeline in which each number in the paper is generated from the recorded measurements.
 \end{itemize}
 The study has two hosts, one of them a shared virtual machine, and part of the planned grid does not fit the hosts' memory (Section~\ref{sec:limits}). The main result should be read with that in view; we do not claim a general law.
@@ -48,7 +48,7 @@ The study has two hosts, one of them a shared virtual machine, and part of the p
 
 \paragraph{Predicting decode speed.} The closest work predicts llama.cpp decode throughput from GGUF metadata as an efficiency times bandwidth divided by bytes per token, on two Apple systems and an NVIDIA GPU \cite{qiu2026gguf}. Our bytes predictor is an instance of that form. Three things differ: we use x86 CPUs only; efficiency is one constant frozen on a single calibration cell and not fitted per host and quantisation; and we test the predictor against an arithmetic-rate predictor under the same constraint. Analytical latency models for GPUs that include both a compute and a memory term, validated against measured serving, show that a model with a fitted overhead term can reach small errors \cite{davies2025liminal}; they are GPU-only and fit a constant to GPU data, and the question of a frozen constant across machines does not arise.
 
-\paragraph{Why the premise can fail.} A measurement study on four NVIDIA GPUs finds that decode reaches a falling share of peak bandwidth on faster devices and that quantised kernels often fail to deliver the byte reduction as speed \cite{chen2026membound}. A report on a llama.cpp issue tracker describes quantised decode on an Arm server as compute-bound at a fraction of the STREAM rate \cite{anon2026armgemv}; it is anecdotal, not peer reviewed, and concerns a mixture-of-experts model. A measurement study across edge hardware reports that weight-file size alone does not reliably predict latency \cite{khatib2026edge}. These results motivate the pre-registered efficiency analysis under Q4 and the use of a FLOPs rival, and they are the reason the predictor is not assumed to hold.
+\paragraph{Why the premise can fail.} A measurement study on four NVIDIA GPUs finds that decode reaches a falling share of peak bandwidth on faster devices and that quantised kernels often fail to deliver the byte reduction as speed \cite{chen2026membound}. A report on a llama.cpp issue tracker describes quantised decode on an Arm server as compute-bound at a fraction of the STREAM rate \cite{anon2026armgemv}; it is anecdotal, not peer reviewed, and concerns a mixture-of-experts model. A measurement study across edge and near-edge hardware (Ollama, GGUF models, a CPU-only server mode among them) reports that parameter count and downloaded weight-file size alone do not reliably predict observed accuracy or latency \cite{khatib2026edge}. These results motivate the pre-registered efficiency analysis under Q4 and the use of a FLOPs rival, and they are the reason the predictor is not assumed to hold.
 
 \paragraph{Measurement studies without a predictor.} Benchmarks of small language models and CPU deployments on single-board computers, mobile and edge SoCs, and a CPU-only deployment case study report speeds and note bandwidth as important, but do not derive a predictor from measured bandwidth \cite{nguyen2025sbc,prieto2025edge,taherin2026hydra,malakhov2025cpuonly,zhang2025cpugpu}. The study of a small-model comparison across CPU, GPU and NPU normalises throughput by peak bandwidth \cite{prieto2025edge}, which is a different statistic from a prediction error. Speculative decoding on consumer hardware changes the bytes per accepted token and depends on kernel behaviour at small batch sizes \cite{chordiya2026spec}; it is outside our scope (batch 1, no speculation).
 
@@ -67,7 +67,7 @@ where $D$ is the bytes read per generated token (weights plus KV cache, computed
 \end{equation}
 with $F_{1,h}$ the measured FP32 GEMM rate of host $h$ and $P_{\mathrm{active}}$ the number of weights multiplied per token. A robustness variant uses $F_{2,h}$, the runtime-native compute rate (Section~\ref{sec:flops}). The nearest prior work fits $\eta$ per host and quantisation on GPU and Apple systems \cite{qiu2026gguf}; CPU-inference characterisations \cite{na2024cpu} do not test this question. The protocol was pre-registered and frozen at gate G1 on 2026-11-05; every later change is a dated entry in its Deviations section and is listed in Section~\ref{sec:deviations}.
 
-Four questions were fixed in advance. \textbf{Q1:} is the per-host mean absolute percentage error (MAPE) of the bytes predictor at most \MapeThreshold{} on every host? \textbf{Q2:} across quantisation levels of the same model on the same host, does the bytes predictor give a smaller log-ratio error than the FLOPs predictor? \textbf{Q3:} the same comparison for the speed ratio of identical files across the two hosts (confirmatory only if kept by the pre-registered drop rule, Section~\ref{sec:q3drop}). \textbf{Q4} is descriptive: where the predictor fails (per-format efficiency, thread scaling, depth-1024 error, cache-regime cells). Q4 results are labelled exploratory and cannot change a verdict on Q1--Q3.
+Four questions were fixed in advance. \textbf{Q1:} is the per-host mean absolute percentage error (MAPE) of the bytes predictor at most \MapeThreshold{} on every host? \textbf{Q2:} across quantisation levels of the same model on the same host, does the bytes predictor give a smaller log-ratio error than the FLOPs predictor? \textbf{Q3:} the same comparison for the speed ratio of identical files across the two hosts (confirmatory only if kept by the pre-registered drop rule, Section~\ref{sec:q3drop}). \textbf{Q4} is descriptive: where the predictor fails (planned: per-format efficiency, thread scaling, depth-1024 error, cache-regime cells; Section~\ref{sec:limits} says which were made). Q4 results are labelled exploratory and cannot change a verdict on Q1--Q3.
 
 \subsection{Bytes per token and active parameters}
 $D = W_{\mathrm{read}} + \mathrm{KV}(\bar d)$ and is computed by \texttt{analysis/bytes\_per\_token.py} from the GGUF tensor table with the \texttt{gguf-py} package of the pinned llama.cpp commit. $W_{\mathrm{read}}$ is the sum over tensors of $n_{\mathrm{elements}}/\mathrm{block\_size}\times\mathrm{type\_size}$, with one exception: if a separate \texttt{output.weight} exists, \texttt{token\_embd.weight} contributes one row (a gather), otherwise (tied embeddings) its full size. One-dimensional tensors count in full. The KV term is $n_{\mathrm{layer}}\cdot 2\cdot n_{\mathrm{head,kv}}\cdot d_{\mathrm{head}}\cdot\bar d\cdot s_{\mathrm{kv}}$ with $s_{\mathrm{kv}}=2$ bytes (f16 cache) and $\bar d = \text{depth}+n_{\mathrm{gen}}/2$ (the mean context length over a generation). $P_{\mathrm{active}}$ is the number of elements of every two-dimensional weight tensor multiplied per token (all block attention and FFN matrices plus the output matrix); an untied token-embedding table and one-dimensional tensors are excluded, and attention-score FLOPs are excluded from the predictor. Because $D$ is computed per tensor, Q4\_K\_M files, which mix tensor types, are never assigned a nominal bit width.
@@ -116,13 +116,13 @@ Every cell is measured with \texttt{llama-bench -p 0 -n \GeneratedTokens{} -d \D
 A round is excluded and repeated once if paging occurred, Host~B steal time exceeded 5\% of CPU time, Host~A ran on battery, or a sentinel flag applies; a repeat that fails again is kept and flagged. A crash or a round exceeding 30 minutes is retried once, and two failures make the cell \emph{failed}, excluded from MAPE and ratio pairs but reported. No outliers are removed. No analysis of evaluation cells is run until every planned cell is recorded as done, failed, DNF or skipped. The confirmation (held-out) set, defined in the protocol, stays closed until gate G2 and is outside this section's scope.
 
 \subsection{Validation checks}
-Fourteen checks (V1--V14) were fixed before any scored run: pinned commit; CPU-only build and device list; model hashes; per-tensor $D$ against \texttt{gguf-py}; DRAM plateau; Host~A bandwidth plausibility; agreement of the two bandwidth benchmarks on the host ratio; between-round repeatability on the development model; stability of the host constants; residency without paging; thread placement; OpenBLAS in NumPy; STREAM timer resolution; and build flags (OpenMP, ISA). Table~\ref{tab:val} gives the recorded status of the checks that have results on file, against the limits as amended. A failed original limit that was relaxed afterwards is marked ``relaxed'' and is a noise declaration (Section~\ref{sec:deviations}).
+Fourteen checks (V1--V14) were fixed before any scored run: pinned commit; CPU-only build and device list; model hashes; per-tensor $D$ against \texttt{gguf-py}; DRAM plateau; Host~A bandwidth plausibility; agreement of the two bandwidth benchmarks on the host ratio; between-round repeatability on the development model; stability of the host constants; residency without paging; thread placement; OpenBLAS in NumPy; STREAM timer resolution; and build flags (OpenMP, ISA). Table~\ref{tab:val} gives the recorded status of the checks that have results on file, against the limits as amended. A failed original limit that was relaxed afterwards is marked ``relaxed'' and is a noise declaration (Section~\ref{sec:deviations}). Three Host~B entries are not recorded. V3: \texttt{experiments/MODELS.csv} shows identical SHA-256 hashes on both hosts for the three files present on both (Qwen3-1.7B Q8\_0, 4B Q4\_K\_M, 4B Q8\_0), but no comparison with the Hugging Face hash was recorded on Host~B. V4: the file-size check against the computed bytes is recorded for three Host~B files (0.139\%, 0.239\% and 0.464\%, below the 1\% limit; the 0.464\% file, Qwen3-1.7B Q4\_K\_M, was never run), but the per-tensor comparison with \texttt{gguf-py} was recorded only on Host~A. V14: neither the OpenMP build flag nor the instruction set was recorded for Host~B.
 
-\begin{table}[t]\centering\caption{Validation status by host, from \texttt{results/hosts/}. ``Relaxed'': original limit failed, amended limit met; ``not gated'': reported only. Checks not listed have no result on file in the repository at the time of writing.}\label{tab:val}
-\begin{tabular}{@{}lll@{}}\toprule
+\begin{table}[t]\centering\caption{Validation status by host, from \texttt{results/hosts/}. ``Relaxed'': original limit failed, amended limit met; ``not gated'': reported only. Checks not listed have not recorded in the repository at the time of writing.}\label{tab:val}
+\footnotesize\begin{tabular}{@{}p{2.3cm}p{3.1cm}p{2.6cm}@{}}\toprule
 Check & Host A & Host B (504~MiB)\\\midrule
-V3 hashes & pass (A only; cross-host open) & no result on file\\
-V4 $D$ vs gguf-py & pass & no result on file\\
+V3 hashes & pass (A only; cross-host open) & not recorded\\
+V4 $D$ vs gguf-py & pass & not recorded\\
 V5 plateau & pass & pass\\
 V6 lower bound & not gated, not met & n/a\\
 V8 repeatability & pass & relaxed\\
@@ -131,7 +131,7 @@ V9 F1 & pass (amended) & relaxed\\
 V10 residency & fallback rule (Sec.~\ref{sec:deviations}) & pass\\
 V11 placement, V13 timer & pass & pass\\
 V12 OpenBLAS & pass & pass\\
-V14 ISA / OpenMP & pass & no result on file\\\bottomrule
+V14 ISA / OpenMP & pass & not recorded\\\bottomrule
 \end{tabular}\end{table}
 
 \subsection{Deviations from the pre-registered protocol}
@@ -177,22 +177,22 @@ Results are reported only after every planned cell is recorded as done, failed, 
 \subsection{Held-out confirmation}
 \HeldoutOutcome{} The held-out set stays closed until gate G2; this subsection is empty in any version written before it.
 
-\begin{table}[t]\centering\caption{Host constants and the drop decision, from \texttt{numbers.tex}.}\label{tab:hostconst}
+\begin{table}[t]\centering\caption{Host constants and the drop decision, generated by the analysis stage.}\label{tab:hostconst}
 \begin{tabular}{@{}lcc@{}}\toprule Constant & Host~A & Host~B\\\midrule\HostConstBody\\\bottomrule\end{tabular}\end{table}
 \begin{table}[t]\centering\caption{Per-cell status and achieved precision.}\label{tab:cells}
 \begin{tabular}{@{}llll@{}}\toprule Cell & Host & Status & Precision\\\midrule\CellsBody\\\bottomrule\end{tabular}\end{table}
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{../figures/pred_vs_measured.pdf}
-\caption{Predicted against measured decode speed (log--log), both predictors, both hosts, the $\pm\MapeThreshold{}$ band, calibration cell marked. [Figure generated by \texttt{figures/}.]}\label{fig:pred}\end{figure}
+\caption{Predicted against measured decode speed (log--log), both predictors, both hosts, the $\pm\MapeThreshold{}$ band, calibration cell marked.}\label{fig:pred}\end{figure}
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{../figures/ratio_tests.pdf}
-\caption{Measured against predicted speed ratios for the quantisation pairs (and the cross-machine files if kept). [Figure generated by \texttt{figures/}.]}\label{fig:ratio}\end{figure}
+\caption{Measured against predicted speed ratios for the quantisation pairs (and the cross-machine files if kept).}\label{fig:ratio}\end{figure}
 
 \section{Discussion and Limitations}
 \label{sec:limits}
 This section lists what the study cannot show. Deviations from the protocol are dated in Section~\ref{sec:deviations}; none of the limitations below is a deviation unless said so.
 
-\paragraph{Scope.} One dense model family (Qwen3, 0.6B to 4B), one runtime (llama.cpp at one pinned commit), batch 1, depth 0 for the scored cells, f16 KV cache, CPU-only. Nothing is claimed for mixture-of-experts models, other runtimes, other thread counts, long contexts, prefill, or GPUs and Apple systems. Q4 is exploratory and cannot change a verdict on Q1--Q3.
+\paragraph{Scope.} One dense model family (Qwen3, 0.6B to 4B), one runtime (llama.cpp at one pinned commit), batch 1, depth 0 for the scored cells, f16 KV cache, CPU-only. Nothing is claimed for mixture-of-experts models, other runtimes, other thread counts, long contexts, prefill, or GPUs and Apple systems. Q4 is exploratory and cannot change a verdict on Q1--Q3; of its planned parts only the per-format efficiency comparison was made, and the thread-scaling, depth-1024 and cache-regime runs were not.
 
 \paragraph{Two hosts, one shared.} Host~A is a single consumer laptop whose measured bandwidth is far below the theoretical peak and varies between runs; its constants carry that spread, and the calibration cell itself was flagged (Section~\ref{sec:deviations}). Host~B is a shared virtual machine, whose host constants were noisy enough that two stability limits were relaxed after the failing results were seen. Hosts of two kinds do not make a population of machines, and the result cannot be generalised to CPUs as such. Because the protocol forbids pooling results from different hardware, the cloud machine cannot stand in for the laptop.
 
@@ -208,9 +208,9 @@ This section lists what the study cannot show. Deviations from the protocol are 
 \ClaimSentence{} The test was narrow by design: one dense model family, batch 1, CPU-only, two hosts, one of them virtualised, and a grid reduced by memory limits (Section~\ref{sec:limits}). The result applies to these hosts and files and is not a general law. All measurements, scripts and the dated protocol deviations are in the repository, and \texttt{make all} regenerates every number in the paper.
 
 \section*{Data and Code Availability}
-Code (MIT) and data (CC BY 4.0): <Zenodo DOI>.
+All code, the protocol with its dated deviations, raw per-round results, host records, model hashes and the scripts that generate every number, table and figure are in the repository \url{https://github.com/CAN-Aidoo/bytes-per-word}; \texttt{make all} regenerates the analysis outputs and the paper. Code is under the MIT licence. [For author review: the data licence (the project template says CC BY 4.0), the archived release and its Zenodo DOI are not yet set; no DOI has been minted.] The held-out confirmation set stays closed until gate G2 and is not part of this version.
 \section*{AI Disclosure}
-<How AI tools were used; the author checked and takes responsibility for all content.>
+[Draft for the author to confirm or correct.] Anthropic's Claude, run through Claude Code and a multi-agent research workflow, was used throughout this project: to search and summarise literature, draft the protocol and analysis plan, write the benchmarking, analysis and figure code, orchestrate experiment sessions on the cloud host, and draft the text of this paper. The author set the research question, made and approved every decision recorded as the author's in the protocol (including the choices disclosed in Section~\ref{sec:deviations}), ran the laptop sessions, and alone approves the project's review gates. Citations were checked against their sources as far as access allowed; the checks and the sources that could not be reached are listed in the repository (\texttt{paper/FRONT\_GAPS.md}). [The author to confirm that they have reviewed all content and take responsibility for it.]
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
