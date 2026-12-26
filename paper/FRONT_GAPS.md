@@ -12,4 +12,5 @@ Claims resting on summaries, not on a full read of the original (check before su
 
 Not written yet (depends on results or on open items)
 - Abstract, teaser, results, conclusion, data availability DOI, AI disclosure.
-- Limitations placeholder [GAP] on final Host A cell and pair counts: leave open until the Host A 1.7B Q4_K_M cell is settled.
+- The Host A not-run wording follows the proposed text in draft PR #26; it must match the PROTOCOL.md entry once that is appended (PROTOCOL.md is owned by the analysis thread).
+- Q2 pair count comes from \PairCount (analysis); the text states no number.
