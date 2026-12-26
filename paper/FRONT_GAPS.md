@@ -22,3 +22,11 @@ Not written yet (depends on results or on open items)
 - Not rechecked this pass: shen2023cpu, wang2025bitnetcpp, zuo2026fairyfuse, nguyen2025sbc, taherin2026hydra, malakhov2025cpuonly, zhang2025cpugpu, davies2025liminal (summary reads).
 - LICENSE still has the template line "Copyright (c) <year> <author>, CANLABS" and CITATION.cff still has template fields (title, authors, date, repo). Owned by release-manager; Clement to confirm name and year.
 - Data licence (CC BY 4.0 in the template), Zenodo DOI: not set; Zenodo publication needs Clement's yes.
+
+## Update 2026-12-26 (third pass: sources, full text via alphaXiv)
+- Read in full and checked against the Related Work text: Shen et al. (2311.00502), Wang et al. Bitnet.cpp (2502.11880), Zuo et al. FairyFuse (2604.20913), Davies et al. LIMINAL (2507.14397v2), Nguyen and Nguyen (2511.07425), Taherin et al. Hydra (2608.25053), Zhang and Huang (2505.06461).
+- Corrected: "report speed-ups, not predictions" was too strong for Bitnet.cpp and FairyFuse, which discuss bandwidth saturation or a roofline for their own kernels; the text now says none tests a bandwidth predictor out of sample across files and machines. "Note bandwidth as important" did not hold for Nguyen and Nguyen (SBC speeds, power; no bandwidth analysis), so the sentence is split by study. Hydra (Jetson, GPU offload) and Zhang and Huang (iPhone, CPU vs GPU) are not CPU-only; the text says so.
+- LIMINAL: claims confirmed (8xH100, vLLM, BF16, MAPE 7.6%, per-layer exposed latency fitted by least squares; GPU only).
+- Still not read: malakhov2025cpuonly (ceur-ws.org not reachable; abstract only). The text says so.
+- Still not confirmed: Na et al. venue, pages, DOI (IEEE Xplore); Qwen3 individual author list (arxiv.org).
+- LICENSE and CITATION.cff filled in from the paper (Clement Aidoo, 2026, paper title, 2026-12-26, repo URL) for Clement to check. Data licence and DOI stay open; no Zenodo publication.

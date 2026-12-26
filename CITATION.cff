@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "<Title>"
+title: "Bytes per Word: A Pre-registered Transfer Test of a Bandwidth Predictor for CPU-only llama.cpp Decode"
 authors:
-  - family-names: "<Family>"
-    given-names: "<Given>"
+  - family-names: "Aidoo"
+    given-names: "Clement"
     affiliation: "CANLABS"
 version: "0.1.0"
-date-released: "YYYY-MM-DD"
+date-released: "2026-12-26"
 license: MIT
-repository-code: "https://github.com/CAN-Aidoo/<repo>"
+repository-code: "https://github.com/CAN-Aidoo/bytes-per-word"
 # doi: filled by /lab-release finalise
