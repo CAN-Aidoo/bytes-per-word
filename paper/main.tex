@@ -169,7 +169,7 @@ Results are reported only after every planned cell is recorded as done, failed, 
 \textbf{Host~A:} \QOneOutcomeA{}. \textbf{Host~B:} \QOneOutcomeB{}. Each is the per-host MAPE of the completed eligible cells (Host~A without the calibration cell) with a 95\% bootstrap interval over cells; the FLOPs predictors (F1 and F2) and the B2 variant are reported beside it and do not decide Q1. A host whose completeness fraction is not met is reported as not evaluable. Achieved precision of every imprecise cell is stated in Table~\ref{tab:cells}.
 
 \subsection{Q2: across quantisation levels, is the bytes ratio better than the FLOPs ratio?}
-\textbf{\QTwoOutcome{}} Number of quantisation pairs: \PairCount{}. With fewer than five pairs no exact one-sided 5\% test can pass, and the outcome is then reported as inconclusive by construction, not as evidence about the predictor.
+\textbf{\QTwoOutcome{}} Number of quantisation pairs: \PairCount{}. With fewer than five pairs no exact one-sided 5\% test can pass. A refutation by the pre-registered rule (mean difference at or below zero) rests on \PairCount{} pairs and is weak evidence: the rule has no minimum sample size, the interval includes zero and positive values, and no test of this design could have shown the bytes predictor to win. The outcome is therefore reported as a refutation by the pre-registered rule and as weak evidence either way, not as strong evidence against the predictor.
 
 \subsection{Q3: cross-machine speed ratio}
 \QThreeStatus{} The rule that governs this test is in Section~\ref{sec:q3drop}; if the test is dropped, host constants and V7 are still reported but no cross-machine claim is made in either direction.
