@@ -1,0 +1,27 @@
+name: paper-pdf
+on:
+  pull_request:
+    paths: ['paper/**', 'figures/**', '.github/workflows/paper.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-publishers texlive-fonts-recommended texlive-science
+      - name: Build paper (numbers.tex and figures are taken as committed)
+        working-directory: paper
+        run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+      - name: Report unresolved references and missing markers
+        working-directory: paper
+        run: |
+          grep -n "undefined\|Citation .* undefined\|Reference .* undefined" main.log || true
+          pdftotext main.pdf main.txt
+          if grep -n "missing\]\|\[GAP" main.txt; then echo "::warning::missing macros or GAP markers in the PDF"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf
+          path: |
+            paper/main.pdf
+            paper/main.log
