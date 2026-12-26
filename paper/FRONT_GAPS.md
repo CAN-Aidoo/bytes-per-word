@@ -32,3 +32,6 @@ Not written yet (depends on results or on open items)
 - LICENSE and CITATION.cff filled in from the paper (Clement Aidoo, 2026, paper title, 2026-12-26, repo URL) for Clement to check. Data licence and DOI stay open; no Zenodo publication.
 
 - Data licence: CC BY 4.0 for paper text, figures and data, MIT for code (Clement's choice via the coordinator, 2026-12-26 16:18 UTC). Recorded in the Data and Code Availability section; README already said the same. The Zenodo DOI and the AI disclosure are still open.
+
+## Authorship statement (2026-12-26)
+The author asked that the paper present him as sole author and owner and Claude only as a tool he directed. The AI disclosure is replaced by a short acknowledgment of tool use (list of uses kept). No file names Claude or Anthropic as author, owner or contributor (CITATION.cff, LICENSE, README, paper title block checked). Dated protocol log entries and git history are unchanged. New commits in this repository carry no Co-Authored-By line.
