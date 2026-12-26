@@ -116,13 +116,13 @@ Every cell is measured with \texttt{llama-bench -p 0 -n \GeneratedTokens{} -d \D
 A round is excluded and repeated once if paging occurred, Host~B steal time exceeded 5\% of CPU time, Host~A ran on battery, or a sentinel flag applies; a repeat that fails again is kept and flagged. A crash or a round exceeding 30 minutes is retried once, and two failures make the cell \emph{failed}, excluded from MAPE and ratio pairs but reported. No outliers are removed. No analysis of evaluation cells is run until every planned cell is recorded as done, failed, DNF or skipped. The confirmation (held-out) set, defined in the protocol, stays closed until gate G2 and is outside this section's scope.
 
 \subsection{Validation checks}
-Fourteen checks (V1--V14) were fixed before any scored run: pinned commit; CPU-only build and device list; model hashes; per-tensor $D$ against \texttt{gguf-py}; DRAM plateau; Host~A bandwidth plausibility; agreement of the two bandwidth benchmarks on the host ratio; between-round repeatability on the development model; stability of the host constants; residency without paging; thread placement; OpenBLAS in NumPy; STREAM timer resolution; and build flags (OpenMP, ISA). Table~\ref{tab:val} gives the recorded status of the checks that have results on file, against the limits as amended. A failed original limit that was relaxed afterwards is marked ``relaxed'' and is a noise declaration (Section~\ref{sec:deviations}).
+Fourteen checks (V1--V14) were fixed before any scored run: pinned commit; CPU-only build and device list; model hashes; per-tensor $D$ against \texttt{gguf-py}; DRAM plateau; Host~A bandwidth plausibility; agreement of the two bandwidth benchmarks on the host ratio; between-round repeatability on the development model; stability of the host constants; residency without paging; thread placement; OpenBLAS in NumPy; STREAM timer resolution; and build flags (OpenMP, ISA). Table~\ref{tab:val} gives the recorded status of the checks that have results on file, against the limits as amended. A failed original limit that was relaxed afterwards is marked ``relaxed'' and is a noise declaration (Section~\ref{sec:deviations}). Three Host~B entries are not recorded. V3: \texttt{experiments/MODELS.csv} shows identical SHA-256 hashes on both hosts for the three files present on both (Qwen3-1.7B Q8\_0, 4B Q4\_K\_M, 4B Q8\_0), but no comparison with the Hugging Face hash was recorded on Host~B. V4: the file-size check against the computed bytes is recorded for three Host~B files (0.139\%, 0.239\% and 0.464\%, below the 1\% limit; the 0.464\% file, Qwen3-1.7B Q4\_K\_M, was never run), but the per-tensor comparison with \texttt{gguf-py} was recorded only on Host~A. V14: neither the OpenMP build flag nor the instruction set was recorded for Host~B.
 
-\begin{table}[t]\centering\caption{Validation status by host, from \texttt{results/hosts/}. ``Relaxed'': original limit failed, amended limit met; ``not gated'': reported only. Checks not listed have no result on file in the repository at the time of writing.}\label{tab:val}
+\begin{table}[t]\centering\caption{Validation status by host, from \texttt{results/hosts/}. ``Relaxed'': original limit failed, amended limit met; ``not gated'': reported only. Checks not listed have not recorded in the repository at the time of writing.}\label{tab:val}
 \footnotesize\begin{tabular}{@{}p{2.3cm}p{3.1cm}p{2.6cm}@{}}\toprule
 Check & Host A & Host B (504~MiB)\\\midrule
-V3 hashes & pass (A only; cross-host open) & no result on file\\
-V4 $D$ vs gguf-py & pass & no result on file\\
+V3 hashes & pass (A only; cross-host open) & not recorded\\
+V4 $D$ vs gguf-py & pass & not recorded\\
 V5 plateau & pass & pass\\
 V6 lower bound & not gated, not met & n/a\\
 V8 repeatability & pass & relaxed\\
@@ -131,7 +131,7 @@ V9 F1 & pass (amended) & relaxed\\
 V10 residency & fallback rule (Sec.~\ref{sec:deviations}) & pass\\
 V11 placement, V13 timer & pass & pass\\
 V12 OpenBLAS & pass & pass\\
-V14 ISA / OpenMP & pass & no result on file\\\bottomrule
+V14 ISA / OpenMP & pass & not recorded\\\bottomrule
 \end{tabular}\end{table}
 
 \subsection{Deviations from the pre-registered protocol}
