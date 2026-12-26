@@ -17,17 +17,14 @@
 \providecommand{\HostConstBody}{\multicolumn{3}{c}{\need{HostConstBody}} \\}
 \providecommand{\CellsBody}{\multicolumn{4}{c}{\need{CellsBody}} \\}
 \begin{document}
-\title{<Title>}
-\author{\IEEEauthorblockN{<Author>}\IEEEauthorblockA{CANLABS\\<email>}}
+\title{Bytes per Word: A Pre-registered Transfer Test of a Bandwidth Predictor for CPU-only llama.cpp Decode}
+\author{\IEEEauthorblockN{Clement Aidoo}\IEEEauthorblockA{CANLABS}}
 \maketitle
 \begin{abstract}
-A common rule says that batch-1 LLM decoding on a CPU runs at memory bandwidth divided by the bytes read per token, but it is rarely tested as a prediction. We pre-registered a test on CPU-only llama.cpp with Qwen3 models (0.6B to 4B; Q4\_K\_M, Q8\_0, F16) on two hosts, one a shared virtual machine. A bytes predictor with one efficiency constant, frozen on one laptop cell and with bandwidth measured by a STREAM-type benchmark on each host, was scored against an equally constrained FLOPs predictor. \ClaimSentence{} Validation level: bench measurement on real hardware; no simulation. Every deviation from the protocol is listed with its date.
+A common rule says that batch-1 LLM decoding on a CPU runs at memory bandwidth divided by the bytes read per token, but it is rarely tested as a prediction. We pre-registered a test on CPU-only llama.cpp with Qwen3 models (0.6B to 4B; Q4\_K\_M, Q8\_0, F16) on two hosts, one a shared virtual machine. A bytes predictor with one efficiency constant, frozen on one laptop cell and with bandwidth measured by a STREAM-type benchmark on each host, was scored against an equally constrained FLOPs predictor. \ClaimSentence{} Validation level: bench measurement on real hardware; no simulation. The bytes predictor was not evaluable on the laptop, because two of its planned cells were not run, and the quantisation-pair test rests on \PairCount{} pairs, fewer than the five any test needs to pass; the negative result is therefore weak. Every deviation from the protocol is listed with its date.
 \end{abstract}
 
-\begin{figure}[t]\centering
-% \includegraphics[width=\linewidth]{../figures/teaser.pdf}
-\caption{Teaser: the one picture that shows the main result.}\label{fig:teaser}
-\end{figure}
+
 
 \section{Introduction}
 Local inference of large language models on ordinary CPUs is now routine, and practitioners want to know in advance how fast a given model file will generate text on a given machine. A widely repeated rule answers this: batch-1 decoding reads essentially all weights once per generated token, so tokens per second should be about the memory bandwidth divided by the bytes read per token \cite{gholami2024memorywall,yuan2024roofline}. Because a lower-bit quantisation shrinks the bytes, the rule also says that speed should rise in proportion to the file size, and it says nothing about arithmetic rate. The rival view is that quantised CPU decode is limited by dequantisation and kernel arithmetic, so that bytes saved are not speed gained. Evidence for this view exists for GPUs \cite{chen2026membound} and as an anecdotal Arm report for llama.cpp \cite{anon2026armgemv}.
@@ -124,8 +121,8 @@ Fourteen checks (V1--V14) were fixed before any scored run: pinned commit; CPU-o
 \begin{table}[t]\centering\caption{Validation status by host, from \texttt{results/hosts/}. ``Relaxed'': original limit failed, amended limit met; ``not gated'': reported only. Checks not listed have no result on file in the repository at the time of writing.}\label{tab:val}
 \begin{tabular}{@{}lll@{}}\toprule
 Check & Host A & Host B (504~MiB)\\\midrule
-V3 hashes & pass (A only; cross-host open) & [GAP]\\
-V4 $D$ vs gguf-py & pass & [GAP]\\
+V3 hashes & pass (A only; cross-host open) & no result on file\\
+V4 $D$ vs gguf-py & pass & no result on file\\
 V5 plateau & pass & pass\\
 V6 lower bound & not gated, not met & n/a\\
 V8 repeatability & pass & relaxed\\
@@ -134,7 +131,7 @@ V9 F1 & pass (amended) & relaxed\\
 V10 residency & fallback rule (Sec.~\ref{sec:deviations}) & pass\\
 V11 placement, V13 timer & pass & pass\\
 V12 OpenBLAS & pass & pass\\
-V14 ISA / OpenMP & pass & [GAP]\\\bottomrule
+V14 ISA / OpenMP & pass & no result on file\\\bottomrule
 \end{tabular}\end{table}
 
 \subsection{Deviations from the pre-registered protocol}
@@ -166,10 +163,10 @@ All deviations were recorded as dated, append-only entries in the protocol and a
 Results are reported only after every planned cell is recorded as done, failed, DNF or skipped (Section~\ref{sec:deviations}). Planned, eligible, completed, failed, DNF and skipped cells are counted per host before any speed is shown: Host~A \CellCountsA{}; Host~B \CellCountsB{}. Table~\ref{tab:hostconst} gives the host constants and the drop decision, Fig.~\ref{fig:pred} the predicted against the measured speed of every scored cell, and Fig.~\ref{fig:ratio} the ratio tests. Each outcome statement below is generated from the analysis output and is one of the protocol's claim templates; the text does not change with the outcome, only the generated sentence does.
 
 \subsection{Q1: does the bytes predictor stay within \MapeThreshold{} MAPE on each host?}
-\textbf{Host~A:} \QOneOutcomeA{}. \textbf{Host~B:} \QOneOutcomeB{}. Each is the per-host MAPE of the completed eligible cells (Host~A without the calibration cell) with a 95\% bootstrap interval over cells; the FLOPs predictors (F1 and F2) and the B2 variant are reported beside it and do not decide Q1. A host whose completeness fraction is not met is reported as not evaluable. Achieved precision of every imprecise cell is stated in Table~\ref{tab:cells}.
+\QOneOutcomeA{} \QOneOutcomeB{} Each is the per-host MAPE of the completed eligible cells (Host~A without the calibration cell) with a 95\% bootstrap interval over cells; the FLOPs predictors (F1 and F2) and the B2 variant are reported beside it and do not decide Q1. A host whose completeness fraction is not met is reported as not evaluable. Achieved precision of every imprecise cell is stated in Table~\ref{tab:cells}.
 
 \subsection{Q2: across quantisation levels, is the bytes ratio better than the FLOPs ratio?}
-\textbf{\QTwoOutcome{}} Number of quantisation pairs: \PairCount{}. With fewer than five pairs no exact one-sided 5\% test can pass. A refutation by the pre-registered rule (mean difference at or below zero) rests on \PairCount{} pairs and is weak evidence: the rule has no minimum sample size, the interval includes zero and positive values, and no test of this design could have shown the bytes predictor to win. The outcome is therefore reported as a refutation by the pre-registered rule and as weak evidence either way, not as strong evidence against the predictor.
+\textbf{\QTwoOutcome{}} Number of quantisation pairs: \PairCount{}. A refutation by the pre-registered rule (mean difference at or below zero) rests on \PairCount{} pairs and is weak evidence: the rule has no minimum sample size, the interval includes zero and positive values, and no test of this design could have shown the bytes predictor to win. The outcome is therefore reported as a refutation by the pre-registered rule and as weak evidence either way, not as strong evidence against the predictor.
 
 \subsection{Q3: cross-machine speed ratio}
 \QThreeStatus{} The rule that governs this test is in Section~\ref{sec:q3drop}; if the test is dropped, host constants and V7 are still reported but no cross-machine claim is made in either direction.
