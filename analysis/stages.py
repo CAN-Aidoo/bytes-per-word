@@ -26,7 +26,12 @@ LLC_A = 8 * 2**20
 MULT_A = 4
 # Author decision (decision card, 2026-12-25): the skipped Host B 1.7B F16 is NOT a planned cell for the 75% rule (2 planned cells).
 HOSTB_COUNT_SKIPPED = False
-DONE_A = {"complete", "DNF", "failed"}
+# A Host A cell the author could not or did not run (for example a model that could not be downloaded) is recorded in
+# results/raw/A/not_run.json {cell: reason}. It is neither DNF (never attempted, so rule 2 never decided) nor failed. It is COUNTED as a planned
+# eligible evaluation cell for the 75% rule (the conservative reading of 5.7: a skip can never help the positive claim). Host B's
+# skipped_by_author cell is not counted (2026-12-25 deviation); the two differ on purpose and the difference is disclosed.
+HOSTA_COUNT_NOT_RUN = True
+DONE_A = {"complete", "DNF", "failed", "not_run"}
 DONE_B = {"complete", "DNF", "failed", "ineligible_rule1", "skipped_by_author"}
 CAL_CELL = "A_Qwen3-1.7B_Q8_0_d0"
 GRID = [("Qwen3-0.6B", "Q4_K_M"), ("Qwen3-0.6B", "Q8_0"), ("Qwen3-0.6B", "F16"), ("Qwen3-1.7B", "Q4_K_M"),
@@ -143,11 +148,19 @@ def load_cells(root, frozen):
                 c["imprecise"] = bool(b["imprecise"])
                 c["precision_h_over_mean"] = b["precision_h_over_mean"]
             cells[cid] = c
-    # Host A files absent from state.json are pending; the guard reports them.
+    nr = {}
+    nrp = os.path.join(root, "results", "raw", "A", "not_run.json")
+    if os.path.exists(nrp):
+        nr = json.load(open(nrp))
+    for cid in nr:
+        if cid in cells and cells[cid]["status"] not in ("pending", "not_run"):
+            sys.exit(f"{cid} is listed in not_run.json but has status {cells[cid]['status']} in state.json")
+    # Host A files absent from state.json are pending (or not_run if listed); the guard reports pending ones.
     for model, quant in GRID:
         cid = _cell_id("A", model, quant)
         if cid not in cells and cid != CAL_CELL and not (model == "Qwen3-4B" and quant == "F16"):
-            cells[cid] = {"cell": cid, "host": "A", "model": model, "quant": quant, "status": "pending", "y": None, "flags": [], "imprecise": False}
+            cells[cid] = {"cell": cid, "host": "A", "model": model, "quant": quant, "status": "not_run" if cid in nr else "pending", "y": None,
+                          "flags": [], "imprecise": False, "reason": nr.get(cid)}
     # calibration cell: its own value, enters Q2 only
     inp = frozen["inputs"]
     cells[CAL_CELL] = {"cell": CAL_CELL, "host": "A", "model": "Qwen3-1.7B", "quant": "Q8_0", "status": "calibration", "y": inp["tok_s_cal"],
@@ -248,13 +261,15 @@ def run_all(root):
     for h in "AB":
         ev = [c for c in cells.values() if c["host"] == h and c["status"] == "complete"]
         planned = len(ev) + sum(1 for c in cells.values() if c["host"] == h and c["status"] == "failed")
+        if h == "A" and HOSTA_COUNT_NOT_RUN:
+            planned += sum(1 for c in cells.values() if c["host"] == "A" and c["status"] == "not_run")
         if h == "B" and HOSTB_COUNT_SKIPPED:
             planned += sum(1 for c in cells.values() if c["host"] == "B" and c["status"] == "skipped_by_author")
         neededn = math.ceil(0.75 * planned) if planned else 0
         out = {"planned_eligible": planned, "completed": len(ev), "needed": neededn,
                "dnf": [c["cell"] for c in cells.values() if c["host"] == h and c["status"] == "DNF"],
                "failed": [c["cell"] for c in cells.values() if c["host"] == h and c["status"] == "failed"],
-               "skipped": [c["cell"] for c in cells.values() if c["host"] == h and c["status"] == "skipped_by_author"],
+               "skipped": [c["cell"] for c in cells.values() if c["host"] == h and c["status"] in ("skipped_by_author", "not_run")],
                "evaluable": bool(ev) and len(ev) >= neededn, "cells": {}}
         per = []
         for c in ev:
