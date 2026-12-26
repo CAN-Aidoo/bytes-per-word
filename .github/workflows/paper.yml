@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install TeX Live
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-publishers texlive-fonts-recommended texlive-science
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-publishers texlive-fonts-recommended texlive-science poppler-utils
       - name: Build paper (numbers.tex and figures are taken as committed)
         working-directory: paper
         run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
