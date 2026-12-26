@@ -174,7 +174,7 @@ Do not infer a final result from the run log alone. Read the protocol, check val
 
 ## Citing
 
-Citation metadata is maintained in [`CITATION.cff`](CITATION.cff). The title, author, release date, repository URL, and DOI fields are still release placeholders and must be completed before publication or archival release.
+Citation metadata is maintained in [`CITATION.cff`](CITATION.cff). The title, author (Clement Aidoo), release date and repository URL are filled in for the author to check; the DOI field is still a placeholder until an archival release is made.
 
 ## Licence
 
