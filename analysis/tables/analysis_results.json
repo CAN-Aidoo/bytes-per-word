@@ -273,7 +273,7 @@
     "B_Qwen3-4B_Q8_0_d0": 0.7210393682183986
    }
   },
-  "note": "thread sweep, depth 1024 and cache-regime cells are not analysed by this script"
+  "note": "the thread sweep, depth-1024 and cache-regime runs listed in the protocol were not run, so only the per-format efficiency was computed"
  },
  "constants": {
   "A": {
