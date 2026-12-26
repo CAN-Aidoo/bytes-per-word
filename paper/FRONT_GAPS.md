@@ -14,3 +14,11 @@ Not written yet (depends on results or on open items)
 - Abstract, teaser, results, conclusion, data availability DOI, AI disclosure.
 - The Host A not-run wording follows the proposed text in draft PR #26; it must match the PROTOCOL.md entry once that is appended (PROTOCOL.md is owned by the analysis thread).
 - Q2 pair count comes from \PairCount (analysis); the text states no number.
+
+## Update 2026-12-26 (second pass)
+- Khatib et al. (arXiv:2609.08307v1, cs.DC, 8 Sep 2026): full text read. Quote: "parameter count and downloaded weight-file size alone do not reliably predict observed accuracy or latency". Ollama/GGUF; Jetson Orin and a Xeon server (CPU-only and T4 GPU). Text adjusted to say this.
+- Prieto and Abad (arXiv:2511.22334v2): full text read. "we normalize each model's throughput by the peak theoretical memory bandwidth"; conclusion "memory bandwidth emerges as the dominant factor". Their reference 11 gives Na et al. as IISWC 2024, pp. 169-180, doi 10.1109/IISWC63097.2024.00024: copied into refs.bib as second-hand, not confirmed on IEEE Xplore (not reachable).
+- Not reached from this session: ieeexplore.ieee.org (Na et al. original), arxiv.org (author list of Qwen3 listing).
+- Not rechecked this pass: shen2023cpu, wang2025bitnetcpp, zuo2026fairyfuse, nguyen2025sbc, taherin2026hydra, malakhov2025cpuonly, zhang2025cpugpu, davies2025liminal (summary reads).
+- LICENSE still has the template line "Copyright (c) <year> <author>, CANLABS" and CITATION.cff still has template fields (title, authors, date, repo). Owned by release-manager; Clement to confirm name and year.
+- Data licence (CC BY 4.0 in the template), Zenodo DOI: not set; Zenodo publication needs Clement's yes.

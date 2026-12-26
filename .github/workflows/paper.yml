@@ -32,8 +32,8 @@ jobs:
           path: |
             paper/main.pdf
             paper/main.log
-      - name: Publish the PDF to the paper-pdf branch (main only)
-        if: github.ref == 'refs/heads/main'
+      - name: Publish the PDF to the paper-pdf branch (main and same-repo PRs)
+        if: github.ref == 'refs/heads/main' || github.event.pull_request.head.repo.full_name == github.repository
         run: |
           mkdir /tmp/pub && cp paper/main.pdf /tmp/pub/main.pdf
           cd /tmp/pub && git init -q -b paper-pdf
