@@ -42,14 +42,14 @@ which would violate the approved question's "DRAM-resident" condition. PROTOCOL.
 ## Probe instructions for the human (Host A, native Windows; decided 2026-11-05, WSL excluded)
 Host A's Ubuntu is WSL (`systemd-detect-virt` = wsl), which is virtualised, so all Host A measurements run in **native Windows**.
 1. Get the repository onto the Windows drive (WSL already has git; it asks for your GitHub login, use a personal access token):
-   in the WSL Ubuntu terminal: `git clone https://github.com/CAN-Aidoo/bytes-per-word "/mnt/c/Users/Clement Nana Aidoo/bytes-per-word"`
+   in the WSL Ubuntu terminal: `git clone https://github.com/CAN-Aidoo/bytes-per-word "/mnt/c/Users/<your-windows-user>/bytes-per-word"`
 2. Close WSL (`wsl --shutdown` in Windows Command Prompt), plug into mains, close other programs.
 3. In Windows Command Prompt:
 ```
-cd "C:\Users\Clement Nana Aidoo\bytes-per-word"
+cd "%USERPROFILE%\bytes-per-word"
 py -m pip install numpy psutil
 py hardware\host_probe.py --out results\pilot\host_laptop_run1.json --llc-mib 8
 py hardware\host_probe.py --out results\pilot\host_laptop_run2.json --llc-mib 8
 ```
-4. Commit and push from WSL (`cd "/mnt/c/Users/Clement Nana Aidoo/bytes-per-word" && git add results/pilot && git commit -m "Pilot: laptop host probe (Windows)" && git push`), or paste the two JSON outputs.
+4. Commit and push from WSL (`cd "/mnt/c/Users/<your-windows-user>/bytes-per-word" && git add results/pilot && git commit -m "Pilot: laptop host probe (Windows)" && git push`), or paste the two JSON outputs.
 pip NumPy wheels bundle OpenBLAS; do not use WSL's apt NumPy (reference BLAS) for anything.

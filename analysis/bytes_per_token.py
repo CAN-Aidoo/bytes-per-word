@@ -18,7 +18,7 @@ import json
 import os
 import sys
 
-GGUF_PY = os.environ.get("GGUF_PY", r"C:\Users\Clement Nana Aidoo\llama.cpp-b12129\gguf-py")
+GGUF_PY = os.environ.get("GGUF_PY", os.path.join(os.path.expanduser("~"), "llama.cpp-b12129", "gguf-py"))
 S_KV = 2
 
 
