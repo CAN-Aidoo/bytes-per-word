@@ -33,5 +33,36 @@ Not written yet (depends on results or on open items)
 
 - Data licence: CC BY 4.0 for paper text, figures and data, MIT for code (Clement's choice via the coordinator, 2026-12-26 16:18 UTC). Recorded in the Data and Code Availability section; README already said the same. The Zenodo DOI and the AI disclosure are still open.
 
+## Reference working notes (moved out of refs.bib 2026-12-26 so printed entries are clean citations)
+- gholami2024memorywall: IEEE Micro (extended version on arXiv)
+- shen2023cpu: NeurIPS 2023 (as stated on paper footer; arXiv v2); full text read via alphaXiv 2026-12-26
+- zhang2025cpugpu: arXiv (cs); full text read via alphaXiv 2026-12-26
+- qiu2026gguf: arXiv (cs.AI); stated as submitted to IEEE
+- chen2026membound: arXiv (cs.AR)
+- poperszky2026pipeline: arXiv
+- zhang2026budgeting: arXiv (cs.AR); draft for workshop submission
+- nguyen2025sbc: arXiv; full text read via alphaXiv 2026-12-26
+- prieto2025edge: arXiv
+- taherin2026hydra: arXiv; full text read via alphaXiv 2026-12-26
+- zuo2026fairyfuse: arXiv; full text read via alphaXiv 2026-12-26
+- wang2025bitnetcpp: arXiv; full text read via alphaXiv 2026-12-26
+- yuan2024roofline: arXiv
+- chordiya2026spec: arXiv (cs.AI)
+- khatib2026edge: arXiv (cs.DC)
+- frantar2023gptq: ICLR 2023 (venue per reference lists of opened pages 2609.04238 and 2607.17283)
+- lin2024awq: MLSys 2024 (venue per reference list of opened page 2607.17283)
+- na2024cpu: Venue, pages and DOI as given in the reference list of Prieto and Abad (arXiv:2511.22334v2, ref. 11), read 2026-12-26; not confirmed on IEEE Xplore (not reachable). Content read from the NSF PAR author manuscript https://par.nsf.gov/servlets/purl/10576248 (summary read only)
+- davies2025liminal: full text read via alphaXiv. arXiv v2, 13 Nov 2025, preliminary work under review
+- malakhov2025cpuonly: opened: abstract
+- anon2026armgemv: opened: full. Not peer reviewed; date not stated on page
+- mccalpin1991stream: Continually updated technical report. Opened 2026-12-26: title, author, institution and the "1991-2007" form are as given on the page https://www.cs.virginia.edu/stream/ref.html. Benchmark version used: stream.c v5.10 (SHA-256 in PROTOCOL.md 3.2)
+- mccalpin1995stream: Opened 2026-12-26: reference as given by the STREAM page (ref.html) for papers citing STREAM in general. The paper itself was not opened
+- ggml2026llamacpp: Tag b12129, commit 3259ab6e5dd86fad1931962d784702cb53c7877b, MIT licence, copyright holder as read in LICENSE (PROTOCOL.md 8). Opened 2026-12-26: LICENSE file at this commit (raw.githubusercontent.com): MIT License, 'Copyright (c) 2023-2026 The ggml authors'. The tag-to-commit mapping was not re-checked (GitHub API refused in this session)
+- yang2025qwen3: Opened 2026-12-26 (full text via alphaXiv): title, 'Qwen Team' as the author line on the paper, arXiv:2505.09388v1 [cs.CL] 14 May 2025, dense sizes 0.6B/1.7B/4B/8B/14B/32B, 'publicly accessible under Apache 2.0'. The individual author list on the arXiv listing was not checked
+
+## Update 2026-12-26 (fourth pass: hosts allowed by Clement)
+- Na et al. venue, pages and DOI confirmed on Crossref: IISWC 2024, pp. 169-180, doi 10.1109/IISWC63097.2024.00024, published 15 Sep 2024, six authors as in refs.bib. Closed. Content claims still rest on the NSF PAR author manuscript (par.nsf.gov now allowed; not re-read in this pass).
+- Malakhov (CEUR Vol-4164 paper11): full text read (14 pages). Reports tokens/s, latency and memory for seven 4-bit GGUF models on three Intel CPUs; mentions memory bandwidth qualitatively; no predictor. The related-work claim holds; the "abstract only" caveat was removed from the paper.
+- Still open: Qwen3 individual author list (arxiv.org not allowed; alphaXiv shows "Qwen Team").
 ## Authorship statement (2026-12-26)
 The author asked that the paper present him as sole author and owner and Claude only as a tool he directed. The AI disclosure is replaced by a short acknowledgment of tool use (list of uses kept). No file names Claude or Anthropic as author, owner or contributor (CITATION.cff, LICENSE, README, paper title block checked). Dated protocol log entries and git history are unchanged. New commits in this repository carry no Co-Authored-By line.
