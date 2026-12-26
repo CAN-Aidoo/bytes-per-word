@@ -364,7 +364,7 @@ def run_all(root):
         for c in cells.values():
             if c["host"] == h and c["y"] is not None and c["status"] in ("complete", "calibration"):
                 eq.setdefault(h, {})[c["cell"]] = c["y"] * need(c["model"], c["quant"])["D"] / const[h]["B1"]
-    res["Q4_exploratory"] = {"eta_q": eq, "note": "thread sweep, depth 1024 and cache-regime cells are not analysed by this script"}
+    res["Q4_exploratory"] = {"eta_q": eq, "note": "the thread sweep, depth-1024 and cache-regime runs listed in the protocol were not run, so only the per-format efficiency was computed"}
 
     # ---- claim summary (no template text chosen here)
     res["summary"] = {"Q1_A": q1["A"]["decision"], "Q1_B": q1["B"]["decision"], "Q2": q2["primary"]["decision"], "Q2_n": q2["primary"]["n"],
@@ -569,7 +569,7 @@ def text_macros(res, cells):
             if a and b:
                 bits.append(f"host {h} {model}: efficiency of Q4\\_K\\_M was {a/b:.2f} times that of Q8\\_0")
     m["QFourSummary"] = ("Exploratory, no test and no effect on Q1 to Q3: " + ("; ".join(bits) + "." if bits else "no Q4\\_K\\_M and Q8\\_0 pair was available on one host.")
-                         + " Thread-scaling, depth-1024 and cache-regime runs are not analysed by this script.")
+                         + " The protocol also listed thread-scaling, depth-1024 and cache-regime runs; none was made, so this paper reports no result for them.")
     cf = res.get("confirmation")
     m["HeldoutOutcome"] = "" if not cf else " ".join(
         f"Confirmation host {h}: " + (f"MAPE {cf[h]['mape_bytes_pct']:.1f}{PC}" if "mape_bytes_pct" in cf[h] else "not evaluable") + "." for h in "AB")
