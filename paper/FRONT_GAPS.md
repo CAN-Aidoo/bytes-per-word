@@ -30,3 +30,5 @@ Not written yet (depends on results or on open items)
 - Still not read: malakhov2025cpuonly (ceur-ws.org not reachable; abstract only). The text says so.
 - Still not confirmed: Na et al. venue, pages, DOI (IEEE Xplore); Qwen3 individual author list (arxiv.org).
 - LICENSE and CITATION.cff filled in from the paper (Clement Aidoo, 2026, paper title, 2026-12-26, repo URL) for Clement to check. Data licence and DOI stay open; no Zenodo publication.
+
+- Data licence: CC BY 4.0 for paper text, figures and data, MIT for code (Clement's choice via the coordinator, 2026-12-26 16:18 UTC). Recorded in the Data and Code Availability section; README already said the same. The Zenodo DOI and the AI disclosure are still open.
