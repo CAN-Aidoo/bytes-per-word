@@ -32,3 +32,30 @@ Not written yet (depends on results or on open items)
 - LICENSE and CITATION.cff filled in from the paper (Clement Aidoo, 2026, paper title, 2026-12-26, repo URL) for Clement to check. Data licence and DOI stay open; no Zenodo publication.
 
 - Data licence: CC BY 4.0 for paper text, figures and data, MIT for code (Clement's choice via the coordinator, 2026-12-26 16:18 UTC). Recorded in the Data and Code Availability section; README already said the same. The Zenodo DOI and the AI disclosure are still open.
+
+## Reference working notes (moved out of refs.bib 2026-12-26 so printed entries are clean citations)
+- gholami2024memorywall: IEEE Micro (extended version on arXiv)
+- shen2023cpu: NeurIPS 2023 (as stated on paper footer; arXiv v2); full text read via alphaXiv 2026-12-26
+- zhang2025cpugpu: arXiv (cs); full text read via alphaXiv 2026-12-26
+- qiu2026gguf: arXiv (cs.AI); stated as submitted to IEEE
+- chen2026membound: arXiv (cs.AR)
+- poperszky2026pipeline: arXiv
+- zhang2026budgeting: arXiv (cs.AR); draft for workshop submission
+- nguyen2025sbc: arXiv; full text read via alphaXiv 2026-12-26
+- prieto2025edge: arXiv
+- taherin2026hydra: arXiv; full text read via alphaXiv 2026-12-26
+- zuo2026fairyfuse: arXiv; full text read via alphaXiv 2026-12-26
+- wang2025bitnetcpp: arXiv; full text read via alphaXiv 2026-12-26
+- yuan2024roofline: arXiv
+- chordiya2026spec: arXiv (cs.AI)
+- khatib2026edge: arXiv (cs.DC)
+- frantar2023gptq: ICLR 2023 (venue per reference lists of opened pages 2609.04238 and 2607.17283)
+- lin2024awq: MLSys 2024 (venue per reference list of opened page 2607.17283)
+- na2024cpu: Venue, pages and DOI as given in the reference list of Prieto and Abad (arXiv:2511.22334v2, ref. 11), read 2026-12-26; not confirmed on IEEE Xplore (not reachable). Content read from the NSF PAR author manuscript https://par.nsf.gov/servlets/purl/10576248 (summary read only)
+- davies2025liminal: full text read via alphaXiv. arXiv v2, 13 Nov 2025, preliminary work under review
+- malakhov2025cpuonly: opened: abstract
+- anon2026armgemv: opened: full. Not peer reviewed; date not stated on page
+- mccalpin1991stream: Continually updated technical report. Opened 2026-12-26: title, author, institution and the "1991-2007" form are as given on the page https://www.cs.virginia.edu/stream/ref.html. Benchmark version used: stream.c v5.10 (SHA-256 in PROTOCOL.md 3.2)
+- mccalpin1995stream: Opened 2026-12-26: reference as given by the STREAM page (ref.html) for papers citing STREAM in general. The paper itself was not opened
+- ggml2026llamacpp: Tag b12129, commit 3259ab6e5dd86fad1931962d784702cb53c7877b, MIT licence, copyright holder as read in LICENSE (PROTOCOL.md 8). Opened 2026-12-26: LICENSE file at this commit (raw.githubusercontent.com): MIT License, 'Copyright (c) 2023-2026 The ggml authors'. The tag-to-commit mapping was not re-checked (GitHub API refused in this session)
+- yang2025qwen3: Opened 2026-12-26 (full text via alphaXiv): title, 'Qwen Team' as the author line on the paper, arXiv:2505.09388v1 [cs.CL] 14 May 2025, dense sizes 0.6B/1.7B/4B/8B/14B/32B, 'publicly accessible under Apache 2.0'. The individual author list on the arXiv listing was not checked
