@@ -59,3 +59,8 @@ Not written yet (depends on results or on open items)
 - mccalpin1995stream: Opened 2026-12-26: reference as given by the STREAM page (ref.html) for papers citing STREAM in general. The paper itself was not opened
 - ggml2026llamacpp: Tag b12129, commit 3259ab6e5dd86fad1931962d784702cb53c7877b, MIT licence, copyright holder as read in LICENSE (PROTOCOL.md 8). Opened 2026-12-26: LICENSE file at this commit (raw.githubusercontent.com): MIT License, 'Copyright (c) 2023-2026 The ggml authors'. The tag-to-commit mapping was not re-checked (GitHub API refused in this session)
 - yang2025qwen3: Opened 2026-12-26 (full text via alphaXiv): title, 'Qwen Team' as the author line on the paper, arXiv:2505.09388v1 [cs.CL] 14 May 2025, dense sizes 0.6B/1.7B/4B/8B/14B/32B, 'publicly accessible under Apache 2.0'. The individual author list on the arXiv listing was not checked
+
+## Update 2026-12-26 (fourth pass: hosts allowed by Clement)
+- Na et al. venue, pages and DOI confirmed on Crossref: IISWC 2024, pp. 169-180, doi 10.1109/IISWC63097.2024.00024, published 15 Sep 2024, six authors as in refs.bib. Closed. Content claims still rest on the NSF PAR author manuscript (par.nsf.gov now allowed; not re-read in this pass).
+- Malakhov (CEUR Vol-4164 paper11): full text read (14 pages). Reports tokens/s, latency and memory for seven 4-bit GGUF models on three Intel CPUs; mentions memory bandwidth qualitatively; no predictor. The related-work claim holds; the "abstract only" caveat was removed from the paper.
+- Still open: Qwen3 individual author list (arxiv.org not allowed; alphaXiv shows "Qwen Team").
