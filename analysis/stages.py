@@ -218,6 +218,7 @@ def ratio_test(delta, clusters=None, seed=SEED):
         for b in range(NBOOT):
             pick = rng.integers(0, len(groups), size=len(groups))
             means[b] = np.concatenate([groups[i] for i in pick]).mean()
+    out["boot_ci95_two_sided"] = [float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))]
     out["boot_lower_5pct"] = float(np.percentile(means, 5))
     out["boot_ci90_two_sided"] = [float(np.percentile(means, 5)), float(np.percentile(means, 95))]
     out["signflip_p"] = signflip_p(d)
@@ -357,6 +358,14 @@ def run_all(root):
     if both_max >= 5:
         sys.exit("Q3 drop condition no longer holds; a Q3 decision rule must be implemented and approved first.")
 
+    # ---- Q4 exploratory: per-format efficiency eta_q = y * D / B1 on the grid cells (no tests)
+    eq = {}
+    for h in "AB":
+        for c in cells.values():
+            if c["host"] == h and c["y"] is not None and c["status"] in ("complete", "calibration"):
+                eq.setdefault(h, {})[c["cell"]] = c["y"] * need(c["model"], c["quant"])["D"] / const[h]["B1"]
+    res["Q4_exploratory"] = {"eta_q": eq, "note": "thread sweep, depth 1024 and cache-regime cells are not analysed by this script"}
+
     # ---- claim summary (no template text chosen here)
     res["summary"] = {"Q1_A": q1["A"]["decision"], "Q1_B": q1["B"]["decision"], "Q2": q2["primary"]["decision"], "Q2_n": q2["primary"]["n"],
                       "Q3": "dropped_descriptive", "confirmation_set": "not run (waits for G2)"}
@@ -364,6 +373,8 @@ def run_all(root):
     os.makedirs(outdir, exist_ok=True)
     with open(os.path.join(outdir, "analysis_results.json"), "w") as f:
         json.dump(res, f, indent=1, sort_keys=True)
+    cp = os.path.join(root, "analysis", "tables", "confirmation_results.json")
+    res["confirmation"] = json.load(open(cp)) if os.path.exists(cp) else None
     write_numbers(root, res, cells)
     print(json.dumps(res["summary"], indent=1))
 
@@ -408,6 +419,8 @@ def write_numbers(root, res, cells):
         for gate, name in (("G0", "GzeroCommit"), ("G1", "GoneCommit")):
             if g.get(gate, {}).get("commit"):
                 mac(name, g[gate]["commit"])
+    for k, v in text_macros(res, cells).items():
+        mac(k, v)
     with open(os.path.join(root, "paper", "numbers.tex"), "w") as f:
         f.write("\n".join(L) + "\n")
 
@@ -470,3 +483,106 @@ def confirm(root):
     with open(os.path.join(outdir, "confirmation_results.json"), "w") as f:
         json.dump(out, f, indent=1, sort_keys=True)
     print(json.dumps({h: out[h]["decision"] for h in out}, indent=1))
+
+
+# ---------------------------------------------------------------- paper text macros (PROTOCOL 9 claim templates)
+PC = "\\,\\%"
+Q3_NO_CLAUSE = ("Fewer than five files were eligible on both hosts, so the cross-machine comparison could not reach significance "
+                "and no claim is made about it.")  # PROTOCOL Deviations 2026-11-10, replacing the T-pos-noQ3 reason clause
+
+
+def _tex(x):
+    return str(x).replace("_", "\\_")
+
+
+def _q1_sentence(h, q):
+    if q["decision"] == "not_evaluable":
+        return (f"Host {h}: not evaluable ({q['completed']} of {q['planned_eligible']} planned eligible cells completed, "
+                f"{q['needed']} needed); no Q1 claim is made for this host.")
+    ci = q["mape_bytes_ci95_pct"]
+    cis = (f"95\\% bootstrap interval over cells {ci[0]:.1f} to {ci[1]:.1f}{PC}" if not q["ci_degenerate_n_lt_3"]
+           else f"no interval is reported with {q['completed']} cells")
+    verdict = "passes" if q["decision"] == "pass" else "exceeds"
+    return (f"Host {h}: MAPE {q['mape_bytes_pct']:.1f}{PC} over {q['completed']} cells ({cis}); the point estimate {verdict} "
+            f"the {MAPE_LIMIT:g}{PC} threshold.")
+
+
+def _q2_sentence(q2):
+    p = q2["primary"]
+    if p["n"] == 0:
+        return "No eligible completed quantisation pairs: Q2 was not tested."
+    verdict = {"bytes_wins": "bytes win", "refuted_flops_not_worse": "FLOPs not worse (refuted)", "inconclusive": "inconclusive"}[p["decision"]]
+    ci = p["boot_ci95_two_sided"]
+    s = (f"Across {p['n']} quantisation pairs the mean difference of log-ratio errors was {p['mean']:.3f} "
+         f"(95\\% bootstrap interval {ci[0]:.3f} to {ci[1]:.3f}; exact one-sided sign-flip p = {p['signflip_p']:.4f}; one-sided bootstrap lower bound {p['boot_lower_5pct']:.3f}): {verdict}.")
+    if p["n"] < 5:
+        s += " With fewer than five pairs no exact one-sided 5\\,\\% test can pass."
+    return s
+
+
+def claim_sentence(res):
+    q1, q2 = res["Q1"], res["Q2"]["primary"]
+    out = []
+    fails = [h for h in "AB" if q1[h]["decision"] == "fail_MAPE_above_20"]
+    for h in fails:
+        out.append(f"A single frozen efficiency constant did not transfer: MAPE on host {h} was {q1[h]['mape_bytes_pct']:.1f}{PC} (threshold {MAPE_LIMIT:g}{PC}).")
+    if q2["decision"] == "refuted_flops_not_worse":
+        ci = q2["boot_ci95_two_sided"]
+        out.append(f"The FLOPs predictor was not worse than the bytes predictor on the quantisation-ratio test (mean difference {q2['mean']:.3f}, "
+                   f"95\\% CI {ci[0]:.3f} to {ci[1]:.3f}); the bytes-per-token law is refuted for this test on these hosts.")
+    if out:
+        return " ".join(out)
+    if all(q1[h]["decision"] == "pass" for h in "AB") and q2["decision"] == "bytes_wins":
+        pos = (f"On two CPU hosts, a bandwidth predictor with one constant frozen on one laptop cell predicted CPU-only llama.cpp decode speed within "
+               f"{q1['A']['mape_bytes_pct']:.1f}{PC} and {q1['B']['mape_bytes_pct']:.1f}{PC} MAPE (threshold {MAPE_LIMIT:g}{PC}) and explained "
+               f"quantisation speed ratios better than an equally constrained FLOPs predictor. {Q3_NO_CLAUSE}")
+        for h in "AB":
+            if q1[h].get("template_note"):
+                pos += (f" On host {h} the MAPE was within the pre-registered threshold on the point estimate; the interval includes values above it.")
+        return pos
+    parts = []
+    for h in "AB":
+        if q1[h]["decision"] == "not_evaluable":
+            parts.append(f"Q1 was not evaluable on host {h} ({q1[h]['completed']} of {q1[h]['planned_eligible']} planned cells completed, {q1[h]['needed']} needed).")
+    if q2["decision"] == "inconclusive":
+        parts.append("The test of the quantisation-ratio comparison was inconclusive (point estimate favours bytes, but the interval includes zero or the exact sign-flip p exceeds 0.05)"
+                     + (f"; with {q2['n']} pairs no exact one-sided 5\\,\\% test can pass." if q2["n"] < 5 else "."))
+    parts.append("The data do not decide the joint claim, and no positive claim is made. " + Q3_NO_CLAUSE)
+    return " ".join(parts)
+
+
+def text_macros(res, cells):
+    q1, q2 = res["Q1"], res["Q2"]
+    m = {"ClaimSentence": claim_sentence(res), "QOneOutcomeA": _q1_sentence("A", q1["A"]), "QOneOutcomeB": _q1_sentence("B", q1["B"]),
+         "QTwoOutcome": _q2_sentence(q2), "PairCount": str(q2["primary"]["n"]),
+         "QThreeStatus": Q3_NO_CLAUSE if res["Q3"]["dropped"] else "Q3 kept: see analysis_results.json"}
+    for h in "AB":
+        q = q1[h]
+        m[f"CellCounts{h}"] = (f"planned {q['planned_eligible']}, completed {q['completed']}, failed {len(q['failed'])}, "
+                               f"DNF {len(q['dnf'])}, not run or skipped {len(q['skipped'])}")
+    eq = res["Q4_exploratory"]["eta_q"]
+    bits = []
+    for h in "AB":
+        d = eq.get(h, {})
+        for model in ("Qwen3-0.6B", "Qwen3-1.7B", "Qwen3-4B"):
+            a, b = d.get(f"{h}_{model}_Q4_K_M_d0"), d.get(f"{h}_{model}_Q8_0_d0")
+            if a and b:
+                bits.append(f"host {h} {model}: efficiency of Q4\\_K\\_M was {a/b:.2f} times that of Q8\\_0")
+    m["QFourSummary"] = ("Exploratory, no test and no effect on Q1 to Q3: " + ("; ".join(bits) + "." if bits else "no Q4\\_K\\_M and Q8\\_0 pair was available on one host.")
+                         + " Thread-scaling, depth-1024 and cache-regime runs are not analysed by this script.")
+    cf = res.get("confirmation")
+    m["HeldoutOutcome"] = "" if not cf else " ".join(
+        f"Confirmation host {h}: " + (f"MAPE {cf[h]['mape_bytes_pct']:.1f}{PC}" if "mape_bytes_pct" in cf[h] else "not evaluable") + "." for h in "AB")
+    ct = ["Cell & Host & Status & Precision \\\\"]
+    rows = []
+    for c in sorted(cells.values(), key=lambda c: (c["host"], c["model"], c["quant"])):
+        prec = "" if c.get("precision_h_over_mean") is None else f"{100*c['precision_h_over_mean']:.1f}{PC}" + (" (imprecise)" if c["imprecise"] else "")
+        rows.append(f"{_tex(c['model'])} {_tex(c['quant'])} & {c['host']} & {_tex(c['status'].replace('_', ' '))} & {prec} \\\\")
+    m["CellsBody"] = " ".join(rows)
+    k = res["constants"]; e = res["eta"]; q3 = res["Q3"]
+    hc = [f"B1 (GB/s) & {k['A']['B1']/1e9:.2f} & {k['B']['B1']/1e9:.2f} \\\\", f"B2 (GB/s) & {k['A']['B2']/1e9:.2f} & {k['B']['B2']/1e9:.2f} \\\\",
+          f"F1 (GFLOP/s) & {k['A']['F1']/1e9:.1f} & {k['B']['F1']/1e9:.1f} \\\\", f"F2 (GFLOP/s) & {k['A']['F2']/1e9:.1f} & {k['B']['F2']/1e9:.1f} \\\\",
+          f"$\\eta$ (frozen on Host A) & \\multicolumn{{2}}{{c}}{{{e['eta']:.4f}}} \\\\", f"$\\rho$, $\\rho_2$ & \\multicolumn{{2}}{{c}}{{{q3['rho']:.3f}, {q3['rho2']:.3f}}} \\\\",
+          f"cross-machine test & \\multicolumn{{2}}{{c}}{{{'dropped' if q3['dropped'] else 'kept'}}} \\\\"]
+    m["HostConstBody"] = " ".join(hc)
+    return m
