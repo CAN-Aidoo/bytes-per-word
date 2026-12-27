@@ -33,6 +33,10 @@ HOSTB_COUNT_SKIPPED = False
 HOSTA_COUNT_NOT_RUN = True
 DONE_A = {"complete", "DNF", "failed", "not_run"}
 DONE_B = {"complete", "DNF", "failed", "ineligible_rule1", "skipped_by_author"}
+# Confirmation set (Appendix H) statuses. ineligible_rule1 (HB1, HB3, HB4 on Host B) and skipped_resource_rule (HA4: free disk < 12 GB,
+# recorded before the session) are not planned; DNF is not planned (2026-11-09 completeness entry); not_run (never attempted, e.g. a file
+# that could not be downloaded) IS planned, as for the grid (2026-12-26 entry): a skip can never help the confirmation.
+DONE_CONFIRM = {"complete", "DNF", "failed", "not_run", "ineligible_rule1", "skipped_resource_rule"}
 CAL_CELL = "A_Qwen3-1.7B_Q8_0_d0"
 GRID = [("Qwen3-0.6B", "Q4_K_M"), ("Qwen3-0.6B", "Q8_0"), ("Qwen3-0.6B", "F16"), ("Qwen3-1.7B", "Q4_K_M"),
         ("Qwen3-1.7B", "Q8_0"), ("Qwen3-1.7B", "F16"), ("Qwen3-4B", "Q4_K_M"), ("Qwen3-4B", "Q8_0")]
@@ -450,7 +454,7 @@ def confirm(root):
     out = {}
     for h in "AB":
         st = _j(root, "results", "raw", "heldout", h, "state.json")["cells"]
-        bad = [(c, v["status"]) for c, v in st.items() if v["status"] not in DONE_B]
+        bad = [(c, v["status"]) for c, v in st.items() if v["status"] not in DONE_CONFIRM]
         if bad:
             sys.exit("GUARD: undecided confirmation cells: " + ", ".join(f"{c}={s}" for c, s in bad))
         apes, cells = [], {}
@@ -469,9 +473,13 @@ def confirm(root):
             apes.append(a)
             cells[cid] = {"y": y, "pred_bytes": eta * b1[h] / dp[cid], "ape_bytes": a, "imprecise": bool(b["imprecise"])}
         failed = sum(1 for v in st.values() if v["status"] == "failed")
-        planned = len(apes) + failed
+        not_run = sum(1 for v in st.values() if v["status"] == "not_run")
+        planned = len(apes) + failed + not_run
         need = math.ceil(0.75 * planned) if planned else 0
-        r = {"planned": planned, "completed": len(apes), "needed": need, "cells": cells}
+        r = {"planned": planned, "completed": len(apes), "needed": need, "cells": cells,
+             "dnf": sorted(c for c, v in st.items() if v["status"] == "DNF"), "failed": sorted(c for c, v in st.items() if v["status"] == "failed"),
+             "not_run": sorted(c for c, v in st.items() if v["status"] == "not_run"),
+             "not_planned": sorted(c for c, v in st.items() if v["status"] in ("ineligible_rule1", "skipped_resource_rule"))}
         if len(apes) < 2 or len(apes) < need:
             r["decision"] = "confirmation_not_evaluable"
         else:
