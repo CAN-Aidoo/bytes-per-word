@@ -4,20 +4,21 @@ Status: prepared for the author to publish personally. Nothing has been uploaded
 
 ## Before you press Publish
 
-1. **Gate G4.** Your G0 approval (condition 2) says "no preprint before G4", and the G0 charter lists a Zenodo DOI as part of G4 (red-team, outside reader, AI-use statement, dual-use check). G2, G3 and G4 are open in `.lab/gates.json`. Publishing on Zenodo is public and the files cannot be withdrawn without a trace. Either approve G2-G4 first with `/lab-gate`, or decide on purpose to publish earlier and say so in `.lab/GATE_LOG.md` (only you may write gate entries).
+1. **Gate G4.** Your G0 approval (condition 2) says "no preprint before G4", and the G0 charter lists a Zenodo DOI as part of G4 (red-team, outside reader, AI-use statement, dual-use check). You have decided on G2 (held-out set left unrun, protocol entry dated 2026-12-27), but G3 and G4 are still open. Publishing on Zenodo is public and the files cannot be withdrawn without a trace. Approve G3 and G4 first with `/lab-gate`, or decide on purpose to publish earlier and say so in `.lab/GATE_LOG.md` (only you may write gate entries). Keep this PR a draft until G4.
 2. **Held-out set.** See "Held-out set" below.
 3. **Private details.** See "Privacy scan" below and decide about each item.
 4. Read the final PDF once yourself.
 
 ## Held-out set in a public archive
 
-`heldout/` contains only `README.md`, a verbatim copy of PROTOCOL.md Appendix H (the definition: which model files and quantisations, the run order seed, the decision rule). It holds no data, no model hashes and no results, and the protocol says nothing else may exist there before G2. Archiving it is consistent with the protocol and is useful: a dated public definition is evidence that the confirmation set was fixed before it was run.
+Decision of 2026-12-27 (PROTOCOL.md deviation entry, made after the evaluation results were seen): the held-out confirmation set will not be downloaded, produced, run or opened, so confirmation is "not evaluable" on both hosts. The paper says this plainly (Section on held-out confirmation, and the deviations list).
+
+`heldout/` contains only `README.md`, a verbatim copy of PROTOCOL.md Appendix H (the definition). It holds no data, no model hashes and no results. Archiving it is consistent with the protocol.
 
 Rules for the archive:
-- Do not add anything to `heldout/` before G2 (no downloads, hashes, results, notes).
-- Say in the Zenodo description that the confirmation set is defined but not yet run or opened.
-- After G2 and the one-shot run, publish the results as a **new version** of the same Zenodo record (all versions share one concept DOI). Do not edit the first version.
-- Archive from a commit where `analysis/analyse.py` is the version that will be used at G2, unchanged.
+- Do not add anything to `heldout/`.
+- Say in the Zenodo description that the confirmation set was defined but not run, and why (see the description below).
+- If the author ever changes this decision, that is a new dated protocol entry and a new Zenodo version, never an edit of the first version.
 
 ## DOI before publishing (so the paper can carry it)
 
@@ -59,7 +60,7 @@ git archive --format=zip --prefix=bytes-per-word/ -o bytes-per-word-v1.0.0.zip H
 
 Description (paste; edit freely):
 
-> Pre-registered test of whether a CPU's memory bandwidth, divided by the bytes read per generated token, predicts llama.cpp decode speed across model sizes, quantisation levels and machines, using one frozen efficiency constant and no per-host or per-quantisation fitting. The study ran dense Qwen3 models (0.6B, 1.7B, 4B; Q4_K_M, Q8_0, F16) at batch size 1 on two x86 CPU hosts. The pre-registered positive claim was not supported: on the cloud host the bytes predictor had a 23.0% mean absolute percentage error against a 20% threshold on two cells; on the laptop the first-question test was not evaluable (4 of 6 planned cells, 5 needed, two cells were not run); the quantisation-pair test was refuted by the pre-registered rule on three pairs, with weak evidence; the cross-machine test was dropped. The archive holds the protocol with its dated deviations, raw per-round results, host records, model hashes, analysis code, figures and the paper source. The held-out confirmation set is defined (`heldout/README.md`) but has not been run or opened. Code: MIT. Paper, figures and data: CC BY 4.0. Source commit: [paste the git hash].
+> Pre-registered test of whether a CPU's memory bandwidth, divided by the bytes read per generated token, predicts llama.cpp decode speed across model sizes, quantisation levels and machines, using one frozen efficiency constant and no per-host or per-quantisation fitting. The study ran dense Qwen3 models (0.6B, 1.7B, 4B; Q4_K_M, Q8_0, F16) at batch size 1 on two x86 CPU hosts. The pre-registered positive claim was not supported: on the cloud host the bytes predictor had a 23.0% mean absolute percentage error against a 20% threshold on two cells; on the laptop the first-question test was not evaluable (4 of 6 planned cells, 5 needed, two cells were not run); the quantisation-pair test was refuted by the pre-registered rule on three pairs, with weak evidence; the cross-machine test was dropped. The archive holds the protocol with its dated deviations, raw per-round results, host records, model hashes, analysis code, figures and the paper source. The held-out confirmation set is defined (`heldout/README.md`) but was not run, a decision made after the evaluation results were seen; confirmation is therefore not evaluable on either host. Code: MIT. Paper, figures and data: CC BY 4.0. Source commit: [paste the git hash].
 
 Not in the archive: the model files (third-party Apache-2.0 works, referenced by repository and SHA-256 in `experiments/MODELS.csv`).
 
