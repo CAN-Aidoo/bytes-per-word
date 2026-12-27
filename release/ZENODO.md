@@ -4,7 +4,7 @@ Status: prepared for the author to publish personally, on Zenodo (code, data, pa
 
 ## Before you press Publish
 
-1. **Gate G4.** Your G0 approval (condition 2) says "no preprint before G4", and the G0 charter lists a Zenodo DOI as part of G4 (red-team, outside reader, AI-use statement, dual-use check). You have decided on G2 (held-out set left unrun, protocol entry dated 2026-12-27), but G3 and G4 are still open. Publishing on Zenodo is public and the files cannot be withdrawn without a trace. Approve G3 and G4 first with `/lab-gate`, or decide on purpose to publish earlier and say so in `.lab/GATE_LOG.md` (only you may write gate entries). Keep this PR a draft until G4.
+1. **Gate G4.** Your G0 approval (condition 2) says "no preprint before G4", and the G0 charter lists a Zenodo DOI as part of G4 (red-team, outside reader, AI-use statement, dual-use check). You have decided on G2 (held-out set left unrun, protocol entry dated 2026-12-27) and, on 2026-12-27, to publish without an outside reader (draft PR 40: a dated protocol entry and a plain sentence in the paper). That decision is not a G3 or G4 approval: G3 and G4 are still open, and the gate log is not changed. Publishing on Zenodo is public and the files cannot be withdrawn without a trace. Approve G3 and G4 first with `/lab-gate`, or decide on purpose to publish earlier and say so in `.lab/GATE_LOG.md` (only you may write gate entries). Keep this PR a draft until G4.
 2. **Held-out set.** See "Held-out set" below.
 3. **Private details.** See "Privacy scan" below and decide about each item.
 4. Read the final PDF once yourself.
@@ -156,3 +156,10 @@ I could not open the site, so the button names below are from general knowledge 
 5. Add the data and code link (the Zenodo DOI). If a field "has data" or "data availability statement" appears, choose "available" and paste the DOI.
 6. Check the preview. Pay attention to the author name, the licence and the PDF.
 7. Submit. The preprint goes to moderation. Tell me when it is posted, and send me the DOI.
+
+## Outside reader (decision of 2026-12-27)
+
+You decided to publish without an outside reader. The paper (once draft PR 40 is merged) says so in its deviations and limitations: no person other than you has read it before release, and the audits that were done were made with the AI tool. What to do on the two sites:
+- **Zenodo description and engrXiv comments field:** if either asks how the work was reviewed, say "not peer reviewed; no independent reader before release; reproducibility audit and red-team review made with an AI tool, listed in `audit/`". Do not call the paper reviewed.
+- **Order of work:** merge PR 40 before step 3 of the engrXiv order (the DOI PR), so that the PDF you upload to Zenodo and engrXiv already contains the sentence.
+- **Gates:** G3 still needs your own written decision; the file `.lab/GATE_LOG.md` is yours to approve or leave open, and I do not write to it.
