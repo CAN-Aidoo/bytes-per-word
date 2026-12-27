@@ -18,6 +18,14 @@ jobs:
       - name: Build paper (numbers.tex and figures are taken as committed)
         working-directory: paper
         run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+      - name: Build CAL letter and check the 4-page limit
+        working-directory: paper/letter
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error cal_letter.tex
+          pdfinfo cal_letter.pdf | grep Pages
+          pdftotext cal_letter.pdf cal_letter.txt
+          if grep -n "missing\\]\|full-version URL" cal_letter.txt; then echo "::warning::missing macros or placeholder in the letter"; fi
+          [ "$(pdfinfo cal_letter.pdf | awk '/Pages/{print $2}')" -le 4 ] || { echo "::error::letter exceeds 4 pages"; exit 1; }
       - name: Report unresolved references and missing markers
         working-directory: paper
         run: |
@@ -32,11 +40,13 @@ jobs:
           path: |
             paper/main.pdf
             paper/main.log
+            paper/letter/cal_letter.pdf
+            paper/letter/cal_letter.log
       - name: Publish the PDF to the paper-pdf branch (main and same-repo PRs)
         if: github.ref == 'refs/heads/main' || github.event.pull_request.head.repo.full_name == github.repository
         run: |
-          mkdir /tmp/pub && cp paper/main.pdf /tmp/pub/main.pdf
+          mkdir /tmp/pub && cp paper/main.pdf /tmp/pub/main.pdf && cp paper/letter/cal_letter.pdf /tmp/pub/cal_letter.pdf
           cd /tmp/pub && git init -q -b paper-pdf
           git config user.name "github-actions" && git config user.email "actions@users.noreply.github.com"
-          git add main.pdf && git commit -q -m "paper PDF from ${GITHUB_SHA}"
+          git add main.pdf cal_letter.pdf && git commit -q -m "paper PDF from ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" paper-pdf
