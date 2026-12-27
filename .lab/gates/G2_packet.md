@@ -149,6 +149,7 @@ recorded Q8_0 sizes × (6.5625 / 8.5 bits per weight) = 0.772; the real tensor t
 - Budget: PROTOCOL §8 allows Host A at most 3 sessions of 3 h; four session records exist (Section 4), so another laptop session needs your explicit OK. Host B's limit is 12 h in total.
 
 ## 7. Clement's options at G2
+**Chosen 2026-12-27 on a decision card: option A** (dated entry appended to `PROTOCOL.md` `## Deviations` in this PR). G2 itself is still to be approved by Clement.
 All three keep the same scored results. Only Clement can approve G2.
 
 **A. Approve G2; leave the held-out set unrun (recommended).** Record a dated `## Deviations` entry saying the confirmation set was not
