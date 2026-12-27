@@ -78,7 +78,7 @@ The development model is SmolLM2-360M Q8_0. Development cells are for rig valida
 | `analysis/` | Bytes-per-token calculation, frozen constants, statistical analysis, power documentation, and figure generation. |
 | `hardware/` | Host descriptions, hardware probing, and hardware-test documentation. |
 | `results/` | Frozen constants, host measurements, run logs, session state, and raw benchmark outputs. |
-| `heldout/` | Definition-only confirmation-set specification. It must remain closed until G2 approval. |
+| `heldout/` | Definition-only confirmation-set specification. The set was left unrun by the author's decision of 2026-12-27 (see `PROTOCOL.md` Deviations); nothing else may be added here. |
 | `paper/` | LaTeX manuscript, generated `numbers.tex`, and bibliography. |
 | `lit/` | Literature landscape, source inventory, and novelty checks. |
 | `CITATION.cff` | Citation metadata, to be completed for release. |
@@ -117,6 +117,7 @@ The Makefile stages are:
 make validate      # protocol and rig validation
 make experiments   # benchmark collection
 make analysis      # analysis and paper/numbers.tex
+python3 analysis/test_confirm_synthetic.py   # synthetic test of the held-out scoring code; invented data only, prints 'N/N passed' (it is a script, so `unittest` discovers no tests)
 make figures       # generated figures
 make paper         # paper/main.pdf via latexmk
 make clean         # remove LaTeX build artefacts

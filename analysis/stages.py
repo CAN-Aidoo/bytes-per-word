@@ -372,7 +372,7 @@ def run_all(root):
 
     # ---- claim summary (no template text chosen here)
     res["summary"] = {"Q1_A": q1["A"]["decision"], "Q1_B": q1["B"]["decision"], "Q2": q2["primary"]["decision"], "Q2_n": q2["primary"]["n"],
-                      "Q3": "dropped_descriptive", "confirmation_set": "not run (waits for G2)"}
+                      "Q3": "dropped_descriptive", "confirmation_set": "not run (left unrun by author decision, 2026-12-27)"}
     outdir = os.path.join(root, "analysis", "tables")
     os.makedirs(outdir, exist_ok=True)
     with open(os.path.join(outdir, "analysis_results.json"), "w") as f:
@@ -400,6 +400,9 @@ def write_numbers(root, res, cells):
         mac(f"MapeFlopsOne{H}", _pc(q.get("mape_flops_F1_pct"))); mac(f"MapeFlopsTwo{H}", _pc(q.get("mape_flops_F2_pct")))
         ci = q.get("mape_bytes_ci95_pct")
         mac(f"MapeCi{H}", "n/a" if not ci else f"[{ci[0]:.1f}, {ci[1]:.1f}]\\,\\%")
+        mac(f"MapeBtwo{H}", _pc(q.get("mape_bytes_B2_pct")))
+        ss = q.get("session_sensitivity_mape_bytes_pct")
+        mac(f"MapeSessionRange{H}", "n/a" if not ss else f"{min(ss.values()):.1f} to {max(ss.values()):.1f}\\,\\%")
         mac(f"Planned{H}", q["planned_eligible"]); mac(f"Completed{H}", q["completed"]); mac(f"Dnf{H}", len(q["dnf"]))
         mac(f"Failed{H}", len(q["failed"])); mac(f"Skipped{H}", len(q["skipped"]))
     e = res["eta"]
@@ -521,24 +524,34 @@ def _q2_sentence(q2):
         return "No eligible completed quantisation pairs: Q2 was not tested."
     verdict = {"bytes_wins": "bytes win", "refuted_flops_not_worse": "FLOPs not worse (refuted)", "inconclusive": "inconclusive"}[p["decision"]]
     ci = p["boot_ci95_two_sided"]
+    spread = (f"range of the {p['n']} unit differences {ci[0]:.3f} to {ci[1]:.3f}" if p["n"] <= 3
+              else f"95\\% bootstrap interval {ci[0]:.3f} to {ci[1]:.3f}")
     s = (f"Across {p['n']} quantisation pairs the mean difference of log-ratio errors was {p['mean']:.3f} "
-         f"(95\\% bootstrap interval {ci[0]:.3f} to {ci[1]:.3f}; exact one-sided sign-flip p = {p['signflip_p']:.4f}; one-sided bootstrap lower bound {p['boot_lower_5pct']:.3f}): {verdict}.")
+         f"({spread}; exact one-sided sign-flip p = {p['signflip_p']:.4f}; one-sided bootstrap lower bound {p['boot_lower_5pct']:.3f}): {verdict}.")
     if p["n"] < 5:
         s += " With fewer than five pairs no exact one-sided 5\\,\\% test can pass."
     return s
 
 
 def claim_sentence(res):
+    # Wording of the negative branch changed on 2026-12-27, after the results were seen (G3 red-team R1): the pre-registered numbers and the
+    # T-neg-MAPE opening are unchanged; the closing "law is refuted" clause of T-neg-ratio is replaced by what the rule actually shows.
     q1, q2 = res["Q1"], res["Q2"]["primary"]
     out = []
     fails = [h for h in "AB" if q1[h]["decision"] == "fail_MAPE_above_20"]
     for h in fails:
-        out.append(f"A single frozen efficiency constant did not transfer: MAPE on host {h} was {q1[h]['mape_bytes_pct']:.1f}{PC} (threshold {MAPE_LIMIT:g}{PC}).")
+        out.append(f"A single frozen efficiency constant did not transfer: MAPE on host {h} was {q1[h]['mape_bytes_pct']:.1f}{PC} (threshold {MAPE_LIMIT:g}{PC}), "
+                   f"a point estimate over {q1[h]['completed']} scored cells.")
+    for h in "AB":
+        if q1[h]["decision"] == "not_evaluable" and (fails or q2["decision"] == "refuted_flops_not_worse"):
+            out.append(f"Host {h} could not be judged ({q1[h]['completed']} of {q1[h]['planned_eligible']} planned cells completed, {q1[h]['needed']} needed).")
     if q2["decision"] == "refuted_flops_not_worse":
         ci = q2["boot_ci95_two_sided"]
-        out.append(f"The FLOPs predictor was not worse than the bytes predictor on the quantisation-ratio test (mean difference {q2['mean']:.3f}, "
-                   f"95\\% CI {ci[0]:.3f} to {ci[1]:.3f}); the bytes-per-token law is refuted for this test on these hosts.")
+        spread = f"range of the {q2['n']} unit differences {ci[0]:.3f} to {ci[1]:.3f}" if q2["n"] <= 3 else f"95\\% CI {ci[0]:.3f} to {ci[1]:.3f}"
+        out.append(f"On the quantisation-ratio test the FLOPs predictor was not worse than the bytes predictor by the pre-registered rule (mean difference {q2['mean']:.3f}, "
+                   f"{spread}); with {q2['n']} pairs this is weak evidence and does not show that the bytes-per-token idea is false.")
     if out:
+        out.append("The pre-registered positive claim therefore fails on these data.")
         return " ".join(out)
     if all(q1[h]["decision"] == "pass" for h in "AB") and q2["decision"] == "bytes_wins":
         pos = (f"On two CPU hosts, a bandwidth predictor with one constant frozen on one laptop cell predicted CPU-only llama.cpp decode speed within "
