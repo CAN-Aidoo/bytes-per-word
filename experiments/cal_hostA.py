@@ -18,7 +18,7 @@ import time
 
 import psutil
 
-BENCH = r"C:\Users\Clement Nana Aidoo\llama.cpp-b12129\build-x64-windows-llvm-release\bin\llama-bench.exe"
+BENCH = os.environ.get("LLAMA_BENCH", os.path.join(os.path.expanduser("~"), "llama.cpp-b12129", "build-x64-windows-llvm-release", "bin", "llama-bench.exe"))
 MASK = "0x555"
 FLAGS = ["-p", "0", "-n", "128", "-d", "0", "-r", "5", "-t", "6", "-C", MASK, "--cpu-strict", "1", "-ngl", "0", "-fa", "off",
          "-ctk", "f16", "-ctv", "f16", "-lm", "none", "--repack", "1", "--prio", "0", "-o", "jsonl"]

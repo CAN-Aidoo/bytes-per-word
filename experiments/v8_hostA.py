@@ -17,7 +17,7 @@ import time
 import psutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BENCH = r"C:\Users\Clement Nana Aidoo\llama.cpp-b12129\build-x64-windows-llvm-release\bin\llama-bench.exe"
+BENCH = os.environ.get("LLAMA_BENCH", os.path.join(os.path.expanduser("~"), "llama.cpp-b12129", "build-x64-windows-llvm-release", "bin", "llama-bench.exe"))
 
 
 def state():
