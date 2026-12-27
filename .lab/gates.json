@@ -14,7 +14,11 @@
   "note": "Approved by Clement Aidoo in chat (I agree with it ... just do it for me, 2026-11-05) and transcribed by Claude because /lab-gate is not installed here. Conditions: (1) statistician re-confirms analysis/POWER.md:131 edit before the first scored run; (2) author reads Na et al. in full before G3 and the paper states the summary-read limit; (3) Host A scored sessions on mains, WSL shut down, highest-performance power mode; (4) V7 decided on validation-phase constants before any model run; (5) later changes only as dated entries in ## Deviations."
  },
  "G2": {
-  "status": "open"
+  "status": "approved",
+  "when": "2026-12-27T00:12:56Z",
+  "by": "Clement Aidoo",
+  "commit": "9d86cb4fec065dc5ac409eb9a0c4a1e6df5dd265",
+  "note": "Approved by Clement Aidoo on a decision card in the project thread (2026-12-27, \"Yes, reader named before G4\") and transcribed by Claude with his permission to edit the gate files this once, because /lab-gate is not installed here. Approved: the scored results in .lab/gates/G2_packet.md (positive claim fails: Host B Q1 MAPE 23.0%; Host A Q1 not evaluable; Q2 refuted on 3 pairs; Q3 dropped). The held-out confirmation set stays unrun (PROTOCOL Deviations 2026-12-27); confirmation is not evaluable on either host. No outside reader was named by G2 (G0 condition 5): one must be named before G4. Nothing is published before G4. G3 and G4 stay open. Approved commit is the packet commit."
  },
  "G3": {
   "status": "open"
